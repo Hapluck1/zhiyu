@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 横向小时卡里「现在」那一项的底色 -->
+    <solid android:color="@color/hour_now_bg" />
+    <corners android:radius="14dp" />
+</shape>

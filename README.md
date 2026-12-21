@@ -6,14 +6,14 @@
 | --- | --- | --- | --- |
 | ![首页](screenshots/home.png) | ![详情](screenshots/detail_bottom.png) | ![城市管理](screenshots/cities.png) | ![通知](screenshots/notification.png) |
 
-> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`、`cities_after_add.png`、`home_guangzhou.png`。
+> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`、`home_guangzhou.png`。
 > 配套文档：[`docs/阅读地图.md`](docs/阅读地图.md)（源码阅读路线与自测题）、[`docs/学习指南.md`](docs/学习指南.md)（五周学习计划）、[`docs/学习记录.md`](docs/学习记录.md)（每日记录模板）。
 
 ## 功能
 
-- **首页**：当前城市实况（温度、天气、体感、湿度、风速）、未来 24 小时横向卡片、7 天预览（前 3 天）；满足提醒规则时顶部出现横幅；支持下拉刷新。数据来自 [Open-Meteo](https://open-meteo.com/)（免费、无 API Key）。
-- **城市管理**：从 20 个内置城市里添加 / 删除 / 切换当前城市，至少保留一个；删除当前城市会自动切到列表里的第一个其他城市。
-- **详情**：全部 7 天、24 小时逐条、日出日落，以及两个验证入口——「立即检查降雨 / 降温提醒」（一次性 `RainCheckWorker`）与「发送测试通知」。
+- **首页**：渐变大卡片展示当前城市实况（温度、天气、今日范围、日出日落）、体感 / 湿度 / 风速三列速览、未来 24 小时横向卡片（第一项「现在」高亮）、7 天预览（前 3 天）、出行建议（由 `TravelTips` 按降水 / 温差 / 风算出 2~3 条）；满足提醒规则时顶部出现横幅；支持下拉刷新。数据来自 [Open-Meteo](https://open-meteo.com/)（免费、无 API Key）。
+- **城市管理**：从 20 个内置城市里添加 / 删除 / 切换当前城市，至少保留一个；每行带首字圆形头像、当前城市带「当前」徽标；删除当前城市会自动切到列表里的第一个其他城市。
+- **详情**：淡蓝渐变概览卡 + 全部 7 天、24 小时逐条（「现在」高亮）、日出日落，以及两个验证入口——「立即检查降雨 / 降温提醒」（一次性 `RainCheckWorker`）与「发送测试通知」。
 - **后台提醒**：`WorkManager` 每小时最多检查一次（需联网）：未来 12 小时内任意 1 小时降水概率 ≥ 60% → 降雨提醒；明天最高温比今天低 ≥ 5℃ → 降温提醒。命中则经通知渠道 `weather_alert` 发通知。
 - **离线缓存**：界面只读 Room 缓存；断网时仍能看上次的数据，并在首页顶部显示「离线缓存」小标；没有任何缓存且刷新失败时显示错误页 + 重试。
 
@@ -123,7 +123,8 @@ D:/zhiyu
 │       │   │   ├── domain
 │       │   │   │   ├── BuiltinCities.kt  # 20 个内置城市坐标，默认深圳
 │       │   │   │   ├── WeatherCode.kt    # WMO 天气码 → 中文描述 / emoji
-│       │   │   │   ├── AlertEvaluator.kt # 降雨 / 降温规则（纯函数）
+│       │   │   │   ├── AlertEvaluator.kt # 降雨 / 降温提醒规则（纯函数）
+│       │   │   │   ├── TravelTips.kt     # 出行建议：降水 / 温差 / 风 2~3 条（纯函数）
 │       │   │   │   └── model/Models.kt   # City / CurrentWeather / HourlyItem / DailyItem / WeatherReport
 │       │   │   ├── ui
 │       │   │   │   ├── common/           # UiModels.kt、WeatherUiMapper.kt、DailyAdapter.kt
@@ -141,7 +142,7 @@ D:/zhiyu
 │       │       ├── drawable/             # 卡片 / 提醒 / chip 背景，返回 / 删除 / 通知 / 启动图标前景
 │       │       ├── values/               # colors、strings、themes（Theme.Zhiyu 浅色）
 │       │       └── mipmap-anydpi-v26/    # 自适应启动图标
-│       ├── test/java/com/hapluck/zhiyu   # TestData + 5 个单测类（27 个用例）
+│       ├── test/java/com/hapluck/zhiyu   # TestData + 6 个单测类（35 个用例）
 │       └── androidTest/.../WeatherDaoTest.kt  # 内存 Room 仪器化测试（需设备）
 ├── docs/阅读地图.md                       # 源码阅读路线与 25 道自测题
 ├── screenshots/                          # 实机截图
@@ -157,7 +158,7 @@ D:/zhiyu
 ```bash
 # 在 D:/zhiyu 下（Windows cmd/PowerShell 用 gradlew.bat；Git Bash 用 ./gradlew）
 ./gradlew :app:assembleDebug                 # 产物：app/build/outputs/apk/debug/app-debug.apk
-./gradlew :app:testDebugUnitTest             # 27 个 JVM 单元测试，报告在 app/build/reports/tests/testDebugUnitTest/index.html
+./gradlew :app:testDebugUnitTest             # 35 个 JVM 单元测试，报告在 app/build/reports/tests/testDebugUnitTest/index.html
 ./gradlew :app:connectedDebugAndroidTest     # 仪器化测试 WeatherDaoTest，需要已连接设备/模拟器
 
 # 安装到蓝叠模拟器（Android 9 / API 28，adb 端口 5555）
@@ -178,7 +179,7 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 3. **minSdk 26 换 `java.time`**：`LocalDate` / `Instant` / `DateTimeFormatter` 直接可用，不必为 API 24/25 开 core library desugaring；代价是放弃 Android 7.x 及以下。
 4. **Retrofit 2.11.0 + OkHttp 4.12.0**：okhttp 5.x 要求 `compileSdk 37`，而当前 `compileSdk 36` 是已验证的组合，因此留在 4.12.0。
 5. **不做定位、搜索、登录**：城市来自写死坐标的 `BuiltinCities`（20 个，默认深圳），没有定位权限、没有搜索接口、没有账号系统；范围可控，也免去了权限说明与后端。
-6. **提醒阈值写死在 `AlertEvaluator`**：60% / 5℃ / 12 小时是纯函数里的常量，方便单测和面试时解释「为什么是 60%」；后续要可配置，再加设置页把它们挪进 DataStore 即可。
+6. **提醒阈值写死在 `AlertEvaluator`、建议阈值写死在 `TravelTips`**：60% / 5℃ / 12 小时（发不发通知）和 30% / 60% / 8℃ / 25 km/h（首页给什么建议）都是纯函数里的常量，方便单测和面试时解释「为什么是 60%」；两者分开是因为一个宁缺毋滥、一个每天都要给；后续要可配置，再加设置页把它们挪进 DataStore 即可。
 7. **固定浅色主题**：`Theme.Zhiyu` 继承 `Theme.Material3.Light.NoActionBar`，配色只有一套（`colors.xml`）；不维护深色资源，减少一半验证成本。
 8. **DataStore 只存当前城市 id**：Preferences DataStore 就一个 key `current_city_id`，没存过时默认深圳；城市列表与天气缓存仍然归 Room，不混在一起。
 9. **`fallbackToDestructiveMigration(true)`**：数据库还是 `version = 1`，没有 Migration；这样以后改了表结构却忘了写迁移时是重建空库而不是崩溃，代价是本地缓存丢失（缓存本身可重新拉取）。
@@ -212,12 +213,13 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## 测试说明
 
-`src/test` 下 5 个测试类共 **27 个单元测试**，全部在 JVM 上运行，不依赖设备与真实网络：
+`src/test` 下 6 个测试类共 **35 个单元测试**，全部在 JVM 上运行，不依赖设备与真实网络：
 
 | 测试类 | 用例数 | 测什么 | 关键手段 |
 | --- | --- | --- | --- |
 | `util/FormattersTest` | 6 | `temp` 四舍五入、`hourShort`、`clock`、`updatedAt` 指定时区、`dayLabel`（今天/明天/周几）、`humidity` / `wind` / `feelsLike` 文案 | 纯字符串断言，固定日期与 `ZoneId` |
 | `domain/AlertEvaluatorTest` | 9 | 无提醒；12 小时内命中 60%；当前时段命中；第 13 小时不算；59% 不触发；明天低 5℃ 触发；只低 4.9℃ 不触发；降雨 + 降温同时触发；只有 1 天数据不触发降温 | `TestData` 构造 `WeatherReport`，纯函数直接调 |
+| `domain/TravelTipsTest` | 8 | 无雨 + 温差 5℃ 给两条；60% 带伞；59% 建议带伞；第 13 小时不计入；温差 8℃ 添衣；温差 <5℃ 平稳；风速 25 km/h 才出第三条（24.9 不出）；逐时与 7 天为空不崩 | 阈值两侧各测一次 + 空数据兜底 |
 | `data/remote/dto/OpenMeteoMapperTest` | 4 | 完整 JSON 映射（当前/逐时/7 天、裁掉早于当前小时的数据）；缺 `current` 返回 null；48 条逐时裁成从当前小时起的 24 条；缺 `hourly` / `daily` 得到空列表 | Gson 解析裁剪过的真实接口样本 |
 | `data/repository/WeatherRepositoryImplTest` | 4 | `refresh` 成功写库且请求带上深圳经纬度；HTTP 500 返回失败且旧缓存不变；未知城市不发请求直接失败；`observeReport` 先发 null、刷新后发报告 | `MockWebServer` + `FakeCityDao` / `FakeWeatherDao` + `UnconfinedTestDispatcher` |
 | `ui/home/HomeViewModelTest` | 4 | 首刷成功显示 `Content`（深圳、15°、晴、24 小时、7 天）；无缓存失败显示 `Error` 与中文文案；有缓存再失败保留内容并标 `offline`；切换当前城市后内容变为北京并再次刷新 | 假仓库 + `Dispatchers.setMain` + Turbine `test {}` |
@@ -228,4 +230,4 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:connectedDebugAndroidTest      # 需已连接设备（如 adb connect 127.0.0.1:5555）
 ```
 
-**已验证结果**：`./gradlew :app:assembleDebug` 成功；27 个单元测试全部通过；APK 安装到蓝叠 Android 9（API 28，`adb 127.0.0.1:5555`）实机跑通——首页深圳实时数据、24 小时卡片、7 天预览、详情页、城市管理与添加弹窗、测试通知（渠道 `weather_alert`）均正常，截图见 `screenshots/`。
+**已验证结果**：`./gradlew :app:assembleDebug` 成功；35 个单元测试全部通过；APK 安装到蓝叠 Android 9（API 28，`adb 127.0.0.1:5555`）实机跑通——首页（渐变头部 + 三列速览 + 「现在」高亮 + 出行建议）、深圳 / 广州切换、24 小时卡片、7 天预览、详情页、城市管理与添加弹窗、测试通知（渠道 `weather_alert`）均正常，截图见 `screenshots/`。

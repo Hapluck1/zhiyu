@@ -28,6 +28,7 @@ class CityAdapter(
 
     class VH(val binding: ItemCityBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: CityUi) {
+            binding.tvCityAvatar.text = item.name.take(1)
             binding.tvCityName.text = item.name
             binding.tvCityProvince.text = item.province
             binding.tvCurrentBadge.isVisible = item.isCurrent

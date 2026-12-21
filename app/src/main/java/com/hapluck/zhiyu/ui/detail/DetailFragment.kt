@@ -99,6 +99,7 @@ class DetailFragment : Fragment() {
         binding.tvSummaryCity.text = ui.cityName
         binding.tvSummaryTemp.text = ui.tempLabel
         binding.tvSummaryCondition.text = ui.condition
+        binding.tvSummaryEmoji.text = ui.emoji
         binding.tvSummaryMeta.text = "${ui.feelsLikeLabel} · ${ui.humidityLabel} · ${ui.windLabel}"
         binding.tvSummaryRange.text = ui.rangeLabel
 

@@ -18,6 +18,12 @@
     <color name="chip_bg">#E8EEF8</color>
     <color name="chip_text">#4A5D75</color>
     <color name="divider">#E6EAF0</color>
+    <color name="card_stroke">#E8ECF4</color>
+    <color name="hero_tint_start">#E3EEFF</color>
+    <color name="hero_tint_end">#FFFFFF</color>
+    <color name="hour_now_bg">#EAF1FF</color>
+    <color name="alert_badge_bg">#FFE2BD</color>
+    <color name="city_avatar_bg">#E8EEF8</color>
     <color name="danger">#D94848</color>
     <color name="prob_bar_bg">#E3EAF5</color>
     <color name="prob_bar_fill">#3A6FD8</color>

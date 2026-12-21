@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hapluck.zhiyu.R
 import com.hapluck.zhiyu.databinding.FragmentHomeBinding
+import com.hapluck.zhiyu.domain.TravelTip
 import com.hapluck.zhiyu.ui.common.DailyAdapter
 import com.hapluck.zhiyu.ui.common.HomeUiState
 import com.hapluck.zhiyu.ui.common.WeatherContentUi
@@ -106,9 +107,15 @@ class HomeFragment : Fragment() {
         binding.tvTemp.text = ui.tempLabel
         binding.tvCondition.text = ui.condition
         binding.tvRange.text = ui.rangeLabel
-        binding.tvMeta.text = "${ui.feelsLikeLabel} · ${ui.humidityLabel} · ${ui.windLabel}"
+        binding.tvHeroEmoji.text = ui.emoji
         binding.tvUpdated.text = ui.updatedLabel
         binding.tvOfflineChip.isVisible = ui.offline
+        binding.tvChipSunrise.text = getString(R.string.home_chip_sunrise, ui.sunriseLabel)
+        binding.tvChipSunset.text = getString(R.string.home_chip_sunset, ui.sunsetLabel)
+
+        binding.tvStatFeels.text = ui.feelsLikeValue
+        binding.tvStatHumidity.text = ui.humidityValue
+        binding.tvStatWind.text = ui.windValue
 
         binding.alertContainer.isVisible = ui.alerts.isNotEmpty()
         binding.tvAlertTitle.text = ui.alerts.firstOrNull()?.title.orEmpty()
@@ -117,6 +124,24 @@ class HomeFragment : Fragment() {
         hourlyAdapter.submitList(ui.hourly)
         // 首页只预览 3 天，详情页看全部 7 天
         dailyAdapter.submitList(ui.daily.take(3))
+        bindTips(ui.tips)
+    }
+
+    /** 出行建议有 2~3 条：布局里固定三行，多的隐藏 */
+    private fun bindTips(tips: List<TravelTip>) {
+        val rows = listOf(
+            Triple(binding.tipRow1, binding.tvTipEmoji1, binding.tvTipText1),
+            Triple(binding.tipRow2, binding.tvTipEmoji2, binding.tvTipText2),
+            Triple(binding.tipRow3, binding.tvTipEmoji3, binding.tvTipText3),
+        )
+        rows.forEachIndexed { index, (row, emoji, text) ->
+            val tip = tips.getOrNull(index)
+            row.isVisible = tip != null
+            if (tip != null) {
+                emoji.text = tip.emoji
+                text.text = tip.text
+            }
+        }
     }
 
     override fun onDestroyView() {

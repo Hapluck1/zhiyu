@@ -51,9 +51,16 @@ object Formatters {
         DayOfWeek.SUNDAY -> "周日"
     }
 
-    fun feelsLike(tempC: Double): String = "体感 ${Math.round(tempC)}°"
+    fun feelsLike(tempC: Double): String = "体感 ${tempValue(tempC)}"
 
-    fun humidity(percent: Int): String = "湿度 $percent%"
+    fun humidity(percent: Int): String = "湿度 ${humidityValue(percent)}"
 
-    fun wind(kmh: Double): String = String.format(Locale.US, "风 %.1f km/h", kmh)
+    fun wind(kmh: Double): String = "风 ${windValue(kmh)}"
+
+    /** 首页三列速览用：只给数值，不带「体感 / 湿度 / 风」前缀（前缀是布局里的静态标签） */
+    fun tempValue(tempC: Double): String = "${Math.round(tempC)}°"
+
+    fun humidityValue(percent: Int): String = "$percent%"
+
+    fun windValue(kmh: Double): String = String.format(Locale.US, "%.1f km/h", kmh)
 }

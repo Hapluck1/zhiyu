@@ -1,14 +1,17 @@
 package com.hapluck.zhiyu.ui.home
 
+import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.hapluck.zhiyu.R
 import com.hapluck.zhiyu.databinding.ItemHourlyBinding
 import com.hapluck.zhiyu.ui.common.HourlyUi
 
-/** 首页横向小时卡片（每项 60dp 宽） */
+/** 首页横向小时卡片（每项 64dp 宽；当前小时「现在」带浅蓝底高亮） */
 class HourlyAdapter : ListAdapter<HourlyUi, HourlyAdapter.VH>(DIFF) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -20,10 +23,21 @@ class HourlyAdapter : ListAdapter<HourlyUi, HourlyAdapter.VH>(DIFF) {
 
     class VH(private val binding: ItemHourlyBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: HourlyUi) {
+            val context = binding.root.context
             binding.tvHour.text = item.timeLabel
             binding.tvEmoji.text = item.emoji
             binding.tvTemp.text = item.tempLabel
             binding.tvProb.text = item.probLabel
+
+            // 「现在」这一项：浅蓝圆角底 + 蓝色加粗时间；其它项恢复成默认样式（ViewHolder 会复用）
+            binding.root.setBackgroundResource(if (item.isNow) R.drawable.bg_hour_now else 0)
+            binding.tvHour.setTextColor(
+                ContextCompat.getColor(
+                    context,
+                    if (item.isNow) R.color.brand_blue else R.color.text_secondary,
+                )
+            )
+            binding.tvHour.setTypeface(null, if (item.isNow) Typeface.BOLD else Typeface.NORMAL)
         }
     }
 

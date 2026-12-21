@@ -14,10 +14,16 @@
     <string name="home_section_hourly">未来 24 小时</string>
     <string name="home_section_daily">7 天预报</string>
     <string name="home_see_detail">查看详情 ›</string>
+    <string name="home_section_tips">出行建议</string>
     <string name="home_loading">正在获取天气…</string>
     <string name="home_error_title">天气加载失败</string>
     <string name="home_retry">重试</string>
     <string name="home_alert_title">知雨提醒</string>
+    <string name="home_stat_feels">体感温度</string>
+    <string name="home_stat_humidity">相对湿度</string>
+    <string name="home_stat_wind">风速</string>
+    <string name="home_chip_sunrise">🌅 日出 %1$s</string>
+    <string name="home_chip_sunset">🌇 日落 %1$s</string>
 
     <!-- 城市管理 -->
     <string name="cities_title">城市管理</string>
@@ -32,8 +38,8 @@
     <string name="detail_section_hourly">未来 24 小时</string>
     <string name="detail_section_daily">7 天预报</string>
     <string name="detail_section_sun">日出日落</string>
-    <string name="detail_sunrise">日出</string>
-    <string name="detail_sunset">日落</string>
+    <string name="detail_sunrise">🌅 日出</string>
+    <string name="detail_sunset">🌇 日落</string>
     <string name="detail_section_tasks">提醒与后台任务</string>
     <string name="detail_task_hint">后台任务由 WorkManager 每小时最多执行一次，并且需要联网。点下面的按钮会立即入队一次检查：如果满足「未来 12 小时降雨概率 ≥ 60%」或「明天最高温比今天低 ≥ 5℃」，就会收到通知。</string>
     <string name="detail_btn_check_now">立即检查降雨 / 降温提醒</string>

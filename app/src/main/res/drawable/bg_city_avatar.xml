@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 城市列表左侧的圆形首字头像 -->
+    <solid android:color="@color/city_avatar_bg" />
+</shape>
