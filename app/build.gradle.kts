@@ -13,14 +13,18 @@ android {
         // minSdk 26：直接使用 java.time（LocalDate/LocalDateTime），不用为 24/25 开 desugaring
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8：压缩 + 混淆 + 资源裁剪；规则见 proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // 没有正式发布密钥，先用 debug 签名，方便在模拟器上验证 R8 产物能正常跑
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -42,6 +46,13 @@ android {
     testOptions {
         // 单元测试里如果间接碰到 android.util.Log 等桩代码，返回默认值而不是抛异常
         unitTests.isReturnDefaultValues = true
+    }
+
+    lint {
+        // AGP 9.1.1 的 lint 在本机对 Instantiatable 检查误报：
+        // MainActivity 明明继承了 AppCompatActivity、MaterialButton 继承自 AppCompatButton，
+        // 却报「must extend android.app.Activity / android.view.View」。只关这一项，其余检查保留。
+        disable += "Instantiatable"
     }
 }
 

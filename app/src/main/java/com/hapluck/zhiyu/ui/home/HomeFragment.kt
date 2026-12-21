@@ -21,7 +21,7 @@ import com.hapluck.zhiyu.ui.common.SkyTheme
 import com.hapluck.zhiyu.ui.common.WeatherContentUi
 import com.hapluck.zhiyu.ui.common.applySkySystemBars
 import com.hapluck.zhiyu.ui.common.backgroundRes
-import com.hapluck.zhiyu.ui.common.statusBarColorRes
+import com.hapluck.zhiyu.ui.common.fitSystemBars
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -55,8 +55,10 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 还没拿到数据前先用晴天背景 + 对应的状态栏颜色
-        applySkySystemBars(R.color.sky_clear_day_top)
+        // 还没拿到数据前先用晴天背景；系统栏透明后背景自动铺到状态栏 / 导航栏
+        applySkySystemBars()
+        // 根布局让开状态栏、导航栏和刘海；背景仍铺满整屏
+        binding.root.fitSystemBars()
 
         binding.rvHourly.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
@@ -114,12 +116,11 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /** 换天空背景 + 状态栏底色；主题没变就不重复设置，避免每次刷新都重绘背景 */
+    /** 换天空背景；主题没变就不重复设置，避免每次刷新都重绘背景 */
     private fun applySkyTheme(theme: SkyTheme) {
         if (appliedSky == theme) return
         appliedSky = theme
         binding.root.setBackgroundResource(theme.backgroundRes())
-        applySkySystemBars(theme.statusBarColorRes())
     }
 
     private fun bindContent(ui: WeatherContentUi) {

@@ -21,7 +21,7 @@ import com.hapluck.zhiyu.ui.common.SkyTheme
 import com.hapluck.zhiyu.ui.common.WeatherContentUi
 import com.hapluck.zhiyu.ui.common.applySkySystemBars
 import com.hapluck.zhiyu.ui.common.backgroundRes
-import com.hapluck.zhiyu.ui.common.statusBarColorRes
+import com.hapluck.zhiyu.ui.common.fitSystemBars
 import com.hapluck.zhiyu.work.NotificationHelper
 import com.hapluck.zhiyu.work.WorkScheduler
 import dagger.hilt.android.AndroidEntryPoint
@@ -55,7 +55,8 @@ class DetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        applySkySystemBars(R.color.sky_clear_day_top)
+        applySkySystemBars()
+        binding.root.fitSystemBars()
 
         binding.rvHourly.layoutManager = LinearLayoutManager(requireContext())
         binding.rvHourly.adapter = hourlyAdapter
@@ -103,12 +104,11 @@ class DetailFragment : Fragment() {
         }
     }
 
-    /** 换天空背景 + 状态栏底色；主题没变就不重复设置 */
+    /** 换天空背景；主题没变就不重复设置 */
     private fun applySkyTheme(theme: SkyTheme) {
         if (appliedSky == theme) return
         appliedSky = theme
         binding.root.setBackgroundResource(theme.backgroundRes())
-        applySkySystemBars(theme.statusBarColorRes())
     }
 
     private fun bindContent(ui: WeatherContentUi) {

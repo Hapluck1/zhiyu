@@ -14,9 +14,10 @@
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="android:colorBackground">@color/sky_clear_day_top</item>
         <item name="android:windowBackground">@color/sky_clear_day_top</item>
-        <item name="android:statusBarColor">@color/sky_clear_day_top</item>
+        <!-- 边到边：系统栏透明，渐变背景直接铺到屏幕边缘；内容由 fitSystemBars() 让开 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/nav_bar</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
 

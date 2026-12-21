@@ -101,6 +101,35 @@ class OpenMeteoMapperTest {
     }
 
     @Test
+    fun `quarter-hour current time still starts from the current hour`() {
+        // 真实接口的 current.time 是 15 分钟粒度（17:15），逐小时是整点；
+        // 第一条应为 17:00（当前小时），而不是 18:00
+        val dto = OpenMeteoResponse(
+            current = CurrentDto(
+                time = "2026-12-21T17:15",
+                temperature2m = 14.0,
+                relativeHumidity2m = 50,
+                apparentTemperature = 12.0,
+                weatherCode = 0,
+                windSpeed10m = 5.0,
+            ),
+            hourly = HourlyDto(
+                time = listOf("2026-12-21T16:00", "2026-12-21T17:00", "2026-12-21T18:00", "2026-12-21T19:00"),
+                temperature2m = listOf(13.0, 14.0, 13.0, 12.0),
+                precipitationProbability = listOf(0, 0, 5, 10),
+                weatherCode = listOf(0, 0, 1, 1),
+            ),
+            daily = null,
+        )
+
+        val report = dto.toDomain("shenzhen", 1L)!!
+
+        assertEquals(3, report.hourly.size)
+        assertEquals("2026-12-21T17:00", report.hourly.first().time)
+        assertEquals(14.0, report.hourly.first().tempC, 0.0001)
+    }
+
+    @Test
     fun `missing hourly section yields empty list instead of crash`() {
         val dto = OpenMeteoResponse(
             current = CurrentDto(

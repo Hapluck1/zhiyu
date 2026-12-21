@@ -9,3 +9,7 @@ captures/
 
 # WorkBuddy 预览生成的临时元数据
 *.miora
+
+# JVM 崩溃日志
+hs_err_pid*.log
+replay_pid*.log
