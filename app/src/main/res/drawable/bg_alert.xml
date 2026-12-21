@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/alert_bg" />
-    <corners android:radius="16dp" />
+    <!-- 提醒横幅：暖色玻璃，和天空背景的冷色区分开 -->
+    <solid android:color="@color/alert_glass_fill" />
+    <corners android:radius="20dp" />
     <stroke
         android:width="1dp"
-        android:color="@color/alert_stroke" />
+        android:color="@color/alert_glass_stroke" />
 </shape>

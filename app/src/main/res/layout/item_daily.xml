@@ -1,52 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 7 天预报的一行：星期 / 图标 / 天气+降水 / 最低温 / 温度区间条 / 最高温 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="52dp"
+    android:layout_height="60dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
 
     <TextView
         android:id="@+id/tv_day"
-        android:layout_width="48dp"
+        android:layout_width="44dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/sky_text_primary"
         android:textSize="14sp"
         tools:text="今天" />
 
     <TextView
         android:id="@+id/tv_emoji"
-        android:layout_width="32dp"
+        android:layout_width="30dp"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:textSize="20sp"
         tools:text="☀️" />
 
-    <TextView
-        android:id="@+id/tv_condition"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_condition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/sky_text_primary"
+            android:textSize="13sp"
+            tools:text="晴" />
+
+        <TextView
+            android:id="@+id/tv_prob"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/sky_text_tertiary"
+            android:textSize="11sp"
+            tools:text="降水 60%" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_min"
+        android:layout_width="34dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textColor="@color/sky_text_secondary"
+        android:textSize="13sp"
+        tools:text="12°" />
+
+    <!-- 温度区间条：三段权重在 Adapter 里按当天最低/最高温与整周跨度算好（和恒为 100） -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="6dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
-        android:textColor="@color/text_primary"
-        android:textSize="14sp"
-        tools:text="晴" />
+        android:background="@drawable/bg_temp_track"
+        android:orientation="horizontal"
+        android:weightSum="100">
+
+        <Space
+            android:id="@+id/bar_start"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+
+        <View
+            android:id="@+id/bar_fill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_temp_fill" />
+
+        <Space
+            android:id="@+id/bar_end"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+    </LinearLayout>
 
     <TextView
-        android:id="@+id/tv_prob"
-        android:layout_width="68dp"
+        android:id="@+id/tv_max"
+        android:layout_width="38dp"
         android:layout_height="wrap_content"
         android:gravity="end"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp"
-        tools:text="降水 60%" />
-
-    <TextView
-        android:id="@+id/tv_range"
-        android:layout_width="92dp"
-        android:layout_height="wrap_content"
-        android:gravity="end"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/sky_text_primary"
         android:textSize="14sp"
-        tools:text="19° / 12°" />
+        android:textStyle="bold"
+        tools:text="19°" />
 </LinearLayout>

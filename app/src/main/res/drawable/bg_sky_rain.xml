@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 雨 / 雷雨：偏冷的深蓝灰 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/sky_rain_mid"
+        android:endColor="@color/sky_rain_bottom"
+        android:startColor="@color/sky_rain_top" />
+</shape>

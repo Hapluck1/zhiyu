@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 城市管理：固定用晴夜渐变背景 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
+    android:background="@drawable/bg_sky_clear_night"
     android:orientation="vertical">
 
     <LinearLayout
@@ -19,13 +21,14 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_back"
-            android:src="@drawable/ic_arrow_back" />
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/sky_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/cities_title"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/sky_text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -37,7 +40,7 @@
         android:paddingEnd="20dp"
         android:paddingBottom="8dp"
         android:text="@string/cities_hint"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/sky_text_secondary"
         android:textSize="12sp" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -47,13 +50,21 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        android:padding="16dp" />
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="12dp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_add_city"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:layout_margin="16dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:backgroundTint="@color/sky_text_primary"
         android:text="@string/cities_add"
+        android:textColor="@color/brand_blue"
         android:textSize="15sp" />
 </LinearLayout>

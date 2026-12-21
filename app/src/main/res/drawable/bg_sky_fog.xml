@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 雾 / 霾：灰调渐变 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/sky_fog_mid"
+        android:endColor="@color/sky_fog_bottom"
+        android:startColor="@color/sky_fog_top" />
+</shape>

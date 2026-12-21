@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.hapluck.zhiyu.data.repository.CityRepository
 import com.hapluck.zhiyu.domain.model.City
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 data class CityUi(
@@ -44,7 +46,13 @@ class CitiesViewModel @Inject constructor(
     }
 
     fun selectCity(cityId: String) {
-        viewModelScope.launch { cityRepository.setCurrentCity(cityId) }
+        viewModelScope.launch {
+            // 选完城市后页面马上就 popBackStack 了，ViewModel 会随之被清理、viewModelScope 被取消；
+            // 用 NonCancellable 保证 DataStore 的写入一定落盘，否则切换城市会「偶尔不生效」
+            withContext(NonCancellable) {
+                cityRepository.setCurrentCity(cityId)
+            }
+        }
     }
 
     fun addCity(city: City) {

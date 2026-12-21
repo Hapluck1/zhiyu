@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 首页：整屏天空渐变背景 + 白色玻璃卡片；背景由 HomeFragment 按天空主题切换 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@drawable/bg_sky_clear_day">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh"
@@ -21,191 +22,185 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="12dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="24dp">
+                android:paddingStart="18dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="28dp">
 
-                <!-- 顶部大卡片：城市、温度、天气、今日范围、日出日落 -->
+                <!-- 城市 + 更新时间 + 城市管理入口 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_header_card"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tv_city_name"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_on_brand"
-                                android:textSize="22sp"
-                                android:textStyle="bold"
-                                tools:text="深圳" />
-
-                            <TextView
-                                android:id="@+id/tv_updated"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:textColor="@color/text_on_brand_secondary"
-                                android:textSize="12sp"
-                                tools:text="更新于 14:20" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tv_offline_chip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="10dp"
-                            android:background="@drawable/bg_chip_on_brand"
-                            android:paddingStart="8dp"
-                            android:paddingTop="3dp"
-                            android:paddingEnd="8dp"
-                            android:paddingBottom="3dp"
-                            android:text="@string/home_offline_chip"
-                            android:textColor="@color/text_on_brand"
-                            android:textSize="11sp"
-                            android:visibility="gone" />
-
-                        <TextView
-                            android:id="@+id/btn_manage_cities"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:padding="6dp"
-                            android:text="@string/home_manage_cities"
-                            android:textColor="@color/text_on_brand"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:gravity="bottom"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tv_temp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-light"
-                            android:includeFontPadding="false"
-                            android:textColor="@color/text_on_brand"
-                            android:textSize="72sp"
-                            tools:text="15°" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_marginBottom="8dp"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tv_condition"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_on_brand"
-                                android:textSize="19sp"
-                                android:textStyle="bold"
-                                tools:text="晴" />
-
-                            <TextView
-                                android:id="@+id/tv_range"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:textColor="@color/text_on_brand_secondary"
-                                android:textSize="13sp"
-                                tools:text="今日 12° ~ 19°" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tv_hero_emoji"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:includeFontPadding="false"
-                            android:textSize="52sp"
-                            tools:ignore="SpUsage"
-                            tools:text="☀️" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tv_chip_sunrise"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_chip_on_brand"
-                            android:paddingStart="10dp"
-                            android:paddingTop="5dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="5dp"
-                            android:textColor="@color/text_on_brand"
-                            android:textSize="12sp"
-                            tools:text="🌅 日出 06:58" />
-
-                        <TextView
-                            android:id="@+id/tv_chip_sunset"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_chip_on_brand"
-                            android:paddingStart="10dp"
-                            android:paddingTop="5dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="5dp"
-                            android:textColor="@color/text_on_brand"
-                            android:textSize="12sp"
-                            tools:text="🌇 日落 17:44" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- 体感 / 湿度 / 风速 三列速览 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="14dp">
+                    android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center_horizontal"
                         android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_city_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/sky_text_primary"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="深圳" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_updated"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/sky_text_secondary"
+                                android:textSize="12sp"
+                                tools:text="更新于 14:20" />
+
+                            <TextView
+                                android:id="@+id/tv_offline_chip"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_chip_on_brand"
+                                android:paddingStart="8dp"
+                                android:paddingTop="2dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="2dp"
+                                android:text="@string/home_offline_chip"
+                                android:textColor="@color/sky_text_primary"
+                                android:textSize="10sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/btn_manage_cities"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_on_brand"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/home_manage_cities"
+                        android:textColor="@color/sky_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- 主天气：大图标 + 大温度 + 天气描述 + 今日范围 -->
+                <TextView
+                    android:id="@+id/tv_hero_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:includeFontPadding="false"
+                    android:textSize="76sp"
+                    tools:ignore="SpUsage"
+                    tools:text="☀️" />
+
+                <TextView
+                    android:id="@+id/tv_temp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:fontFamily="sans-serif-light"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/sky_text_primary"
+                    android:textSize="88sp"
+                    tools:text="15°" />
+
+                <TextView
+                    android:id="@+id/tv_condition"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/sky_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="晴" />
+
+                <TextView
+                    android:id="@+id/tv_range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/sky_text_secondary"
+                    android:textSize="14sp"
+                    tools:text="今日 6° ~ 15°" />
+
+                <!-- 日出 / 日落胶囊 -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_chip_sunrise"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_on_brand"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/sky_text_primary"
+                        android:textSize="12sp"
+                        tools:text="🌅 日出 06:58" />
+
+                    <TextView
+                        android:id="@+id/tv_chip_sunset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_chip_on_brand"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/sky_text_primary"
+                        android:textSize="12sp"
+                        tools:text="🌇 日落 17:44" />
+                </LinearLayout>
+
+                <!-- 体感 / 湿度 / 风速 三张小玻璃卡 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp">
 
                         <TextView
                             android:id="@+id/tv_stat_feels"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
-                            android:textSize="17sp"
+                            android:textColor="@color/sky_text_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="13°" />
 
@@ -214,28 +209,27 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/home_stat_feels"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="1dp"
-                        android:layout_height="30dp"
-                        android:background="@color/divider" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
+                        android:background="@drawable/bg_card"
                         android:gravity="center_horizontal"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp">
 
                         <TextView
                             android:id="@+id/tv_stat_humidity"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
-                            android:textSize="17sp"
+                            android:textColor="@color/sky_text_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="51%" />
 
@@ -244,42 +238,41 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/home_stat_humidity"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
-
-                    <View
-                        android:layout_width="1dp"
-                        android:layout_height="30dp"
-                        android:background="@color/divider" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
+                        android:background="@drawable/bg_card"
                         android:gravity="center_horizontal"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp">
 
                         <TextView
                             android:id="@+id/tv_stat_wind"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary"
-                            android:textSize="17sp"
+                            android:textColor="@color/sky_text_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold"
-                            tools:text="6.6 km/h" />
+                            tools:text="6.7 km/h" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/home_stat_wind"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- 提醒横幅：满足降雨/降温条件时才显示 -->
+                <!-- 提醒横幅：满足降雨 / 降温条件时才显示（暖色玻璃） -->
                 <LinearLayout
                     android:id="@+id/alert_container"
                     android:layout_width="match_parent"
@@ -298,7 +291,7 @@
                         android:gravity="center"
                         android:includeFontPadding="false"
                         android:text="☂"
-                        android:textColor="@color/alert_text"
+                        android:textColor="@color/alert_glass_text"
                         android:textSize="18sp" />
 
                     <LinearLayout
@@ -313,7 +306,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/home_alert_title"
-                            android:textColor="@color/alert_text"
+                            android:textColor="@color/alert_glass_text"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -323,7 +316,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:lineSpacingExtra="2dp"
-                            android:textColor="@color/alert_text"
+                            android:textColor="@color/alert_glass_text"
                             android:textSize="13sp"
                             tools:text="预计 18:00 前后降雨概率升至 80%，出门记得带伞。" />
                     </LinearLayout>
@@ -334,7 +327,7 @@
                     style="@style/TextAppearance.Zhiyu.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="22dp"
                     android:text="@string/home_section_hourly" />
 
                 <LinearLayout
@@ -379,7 +372,7 @@
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:padding="4dp"
                         android:text="@string/home_see_detail"
-                        android:textColor="@color/brand_blue"
+                        android:textColor="@color/sky_text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -390,8 +383,8 @@
                     android:layout_marginTop="8dp"
                     android:background="@drawable/bg_card"
                     android:orientation="vertical"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp">
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rv_daily_preview"
@@ -437,7 +430,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:lineSpacingExtra="2dp"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="13sp"
                             tools:text="未来 12 小时降雨概率最高 0%，基本不用担心下雨。" />
                     </LinearLayout>
@@ -463,7 +456,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:lineSpacingExtra="2dp"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="13sp"
                             tools:text="今天温差 5℃，早晚可以备一件薄外套。" />
                     </LinearLayout>
@@ -490,7 +483,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:lineSpacingExtra="2dp"
-                            android:textColor="@color/text_primary"
+                            android:textColor="@color/sky_text_secondary"
                             android:textSize="13sp"
                             tools:text="当前风速 30.0 km/h，骑行注意安全。" />
                     </LinearLayout>
@@ -499,10 +492,10 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="22dp"
                     android:gravity="center"
                     android:text="@string/home_footer"
-                    android:textColor="@color/text_tertiary"
+                    android:textColor="@color/sky_text_tertiary"
                     android:textSize="11sp" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
@@ -520,14 +513,15 @@
         <ProgressBar
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:indeterminate="true" />
+            android:indeterminate="true"
+            android:indeterminateTint="@color/sky_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/home_loading"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/sky_text_secondary"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -553,7 +547,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/home_error_title"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/sky_text_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -563,7 +557,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:gravity="center"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/sky_text_secondary"
             android:textSize="13sp"
             tools:text="连不上网络，请检查网络后重试" />
 
@@ -572,6 +566,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/home_retry" />
+            android:backgroundTint="@color/sky_text_primary"
+            android:text="@string/home_retry"
+            android:textColor="@color/brand_blue" />
     </LinearLayout>
 </FrameLayout>

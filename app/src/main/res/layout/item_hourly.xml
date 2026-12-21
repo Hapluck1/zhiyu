@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 首页横向小时卡里的一项（64dp 宽）；第一项「现在」由 Adapter 加高亮底 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="64dp"
@@ -12,7 +13,7 @@
         android:id="@+id/tv_hour"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/sky_text_secondary"
         android:textSize="12sp"
         tools:text="15时" />
 
@@ -20,18 +21,18 @@
         android:id="@+id/tv_emoji"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="4dp"
         android:includeFontPadding="false"
-        android:textSize="22sp"
+        android:textSize="24sp"
         tools:text="☀️" />
 
     <TextView
         android:id="@+id/tv_temp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="@color/text_primary"
-        android:textSize="14sp"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/sky_text_primary"
+        android:textSize="15sp"
         android:textStyle="bold"
         tools:text="15°" />
 
@@ -40,7 +41,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:textColor="@color/brand_blue"
+        android:textColor="@color/sky_text_tertiary"
         android:textSize="11sp"
         tools:text="60%" />
 </LinearLayout>

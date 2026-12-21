@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hapluck.zhiyu.R
 import com.hapluck.zhiyu.databinding.FragmentCitiesBinding
+import com.hapluck.zhiyu.ui.common.applySkySystemBars
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -42,6 +43,9 @@ class CitiesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // 城市管理固定用晴夜渐变背景，状态栏底色跟着背景顶部走
+        applySkySystemBars(R.color.sky_clear_night_top)
 
         adapter = CityAdapter(
             onSelect = { city ->

@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 详情页逐小时的一行；「现在」行由 Adapter 加上半透明高亮底 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="46dp"
+    android:layout_marginStart="6dp"
+    android:layout_marginEnd="6dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp">
 
     <TextView
         android:id="@+id/tv_hour"
-        android:layout_width="52dp"
+        android:layout_width="44dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/sky_text_secondary"
         android:textSize="13sp"
         tools:text="15时" />
 
     <TextView
         android:id="@+id/tv_emoji"
-        android:layout_width="32dp"
+        android:layout_width="28dp"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:textSize="20sp"
         tools:text="☀️" />
 
@@ -28,25 +32,45 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="@color/text_primary"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/sky_text_primary"
         android:textSize="14sp"
         tools:text="晴" />
 
     <TextView
         android:id="@+id/tv_prob"
-        android:layout_width="48dp"
+        android:layout_width="34dp"
         android:layout_height="wrap_content"
         android:gravity="end"
-        android:textColor="@color/brand_blue"
+        android:textColor="@color/sky_text_secondary"
         android:textSize="12sp"
         tools:text="60%" />
 
+    <!-- 降水概率条：一条宽 44dp 的细轨道，填充宽度由 prob_fill 的 weight 决定（0..100） -->
+    <LinearLayout
+        android:id="@+id/prob_track"
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_temp_track"
+        android:orientation="horizontal"
+        android:weightSum="100">
+
+        <View
+            android:id="@+id/prob_fill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_prob_fill" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tv_temp"
-        android:layout_width="52dp"
+        android:layout_width="44dp"
         android:layout_height="wrap_content"
         android:gravity="end"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/sky_text_primary"
         android:textSize="15sp"
         android:textStyle="bold"
         tools:text="15°" />

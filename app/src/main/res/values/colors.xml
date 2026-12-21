@@ -12,21 +12,62 @@
     <color name="text_tertiary">#9AA6B2</color>
     <color name="text_on_brand">#FFFFFF</color>
     <color name="text_on_brand_secondary">#DCE9FF</color>
-    <color name="alert_bg">#FFF4E5</color>
-    <color name="alert_stroke">#FFD08A</color>
-    <color name="alert_text">#B45309</color>
     <color name="chip_bg">#E8EEF8</color>
     <color name="chip_text">#4A5D75</color>
     <color name="divider">#E6EAF0</color>
     <color name="card_stroke">#E8ECF4</color>
-    <color name="hero_tint_start">#E3EEFF</color>
-    <color name="hero_tint_end">#FFFFFF</color>
-    <color name="hour_now_bg">#EAF1FF</color>
-    <color name="alert_badge_bg">#FFE2BD</color>
-    <color name="city_avatar_bg">#E8EEF8</color>
     <color name="danger">#D94848</color>
-    <color name="prob_bar_bg">#E3EAF5</color>
-    <color name="prob_bar_fill">#3A6FD8</color>
-    <color name="prob_bar_high">#E8833A</color>
-    <color name="ic_launcher_background">#3A6FD8</color>
+    <color name="ic_launcher_background">#1B63C4</color>
+
+    <!-- 天空背景：首页 / 详情随当前天气与昼夜切换，城市管理固定用晴夜配色 -->
+    <color name="sky_clear_day_top">#1B63C4</color>
+    <color name="sky_clear_day_mid">#3E93E2</color>
+    <color name="sky_clear_day_bottom">#7FC7F4</color>
+    <color name="sky_clear_night_top">#0A1633</color>
+    <color name="sky_clear_night_mid">#172B54</color>
+    <color name="sky_clear_night_bottom">#2E4A7D</color>
+    <color name="sky_cloudy_day_top">#466686</color>
+    <color name="sky_cloudy_day_mid">#6585A3</color>
+    <color name="sky_cloudy_day_bottom">#8DA6BC</color>
+    <color name="sky_cloudy_night_top">#121B2A</color>
+    <color name="sky_cloudy_night_mid">#223247</color>
+    <color name="sky_cloudy_night_bottom">#33485F</color>
+    <color name="sky_rain_top">#243444</color>
+    <color name="sky_rain_mid">#3B5165</color>
+    <color name="sky_rain_bottom">#4F677E</color>
+    <color name="sky_snow_top">#4F6E8C</color>
+    <color name="sky_snow_mid">#6F8CA8</color>
+    <color name="sky_snow_bottom">#93AFC7</color>
+    <color name="sky_fog_top">#536272</color>
+    <color name="sky_fog_mid">#738392</color>
+    <color name="sky_fog_bottom">#93A2AF</color>
+
+    <!-- 深色天空上的文字与分隔 -->
+    <color name="sky_text_primary">#FFFFFF</color>
+    <color name="sky_text_secondary">#D9FFFFFF</color>
+    <color name="sky_text_tertiary">#99FFFFFF</color>
+    <color name="sky_divider">#33FFFFFF</color>
+    <color name="nav_bar">#0D1826</color>
+
+    <!-- 玻璃卡片 / 胶囊 -->
+    <color name="glass_fill">#1FFFFFFF</color>
+    <color name="glass_fill_strong">#33FFFFFF</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+    <color name="glass_stroke_strong">#4DFFFFFF</color>
+
+    <!-- 提醒横幅（暖色玻璃） -->
+    <color name="alert_glass_fill">#33FFB95C</color>
+    <color name="alert_glass_stroke">#66FFD08A</color>
+    <color name="alert_glass_text">#FFF4DC</color>
+    <color name="alert_badge_bg">#4DFFFFFF</color>
+
+    <!-- 列表里的小高亮（当前城市徽标、头像、现在行） -->
+    <color name="badge_bg">#4DFFFFFF</color>
+    <color name="avatar_bg">#33FFFFFF</color>
+
+    <!-- 温度区间条 / 降水概率条 -->
+    <color name="bar_track">#33FFFFFF</color>
+    <color name="bar_cool">#7FD8FF</color>
+    <color name="bar_warm">#FFCE6B</color>
+    <color name="prob_bar_fill">#8FD3FF</color>
 </resources>

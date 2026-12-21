@@ -17,7 +17,11 @@ import com.hapluck.zhiyu.databinding.FragmentHomeBinding
 import com.hapluck.zhiyu.domain.TravelTip
 import com.hapluck.zhiyu.ui.common.DailyAdapter
 import com.hapluck.zhiyu.ui.common.HomeUiState
+import com.hapluck.zhiyu.ui.common.SkyTheme
 import com.hapluck.zhiyu.ui.common.WeatherContentUi
+import com.hapluck.zhiyu.ui.common.applySkySystemBars
+import com.hapluck.zhiyu.ui.common.backgroundRes
+import com.hapluck.zhiyu.ui.common.statusBarColorRes
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -25,6 +29,7 @@ import kotlinx.coroutines.launch
  * 首页：
  *  - 订阅 viewModel.uiState，按状态渲染（Loading / Error / Content）
  *  - 只做「把 Ui 模型塞进控件」和「把用户操作转给 ViewModel」，不写业务逻辑
+ *  - 整屏渐变背景随当前天气 / 昼夜切换（SkyTheme），状态栏底色跟着背景顶部走
  */
 @AndroidEntryPoint
 class HomeFragment : Fragment() {
@@ -35,6 +40,8 @@ class HomeFragment : Fragment() {
     private val viewModel: HomeViewModel by viewModels()
     private val hourlyAdapter = HourlyAdapter()
     private val dailyAdapter = DailyAdapter()
+
+    private var appliedSky: SkyTheme? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -48,6 +55,9 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // 还没拿到数据前先用晴天背景 + 对应的状态栏颜色
+        applySkySystemBars(R.color.sky_clear_day_top)
+
         binding.rvHourly.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvHourly.adapter = hourlyAdapter
@@ -57,6 +67,7 @@ class HomeFragment : Fragment() {
         binding.rvDailyPreview.isNestedScrollingEnabled = false
 
         binding.swipeRefresh.setColorSchemeResources(R.color.brand_blue)
+        binding.swipeRefresh.setProgressBackgroundColorSchemeResource(R.color.surface_card)
         binding.swipeRefresh.setOnRefreshListener { viewModel.refresh() }
 
         binding.btnRetry.setOnClickListener { viewModel.refresh() }
@@ -93,6 +104,7 @@ class HomeFragment : Fragment() {
             }
 
             is HomeUiState.Content -> {
+                applySkyTheme(state.ui.skyTheme)
                 binding.loadingView.isVisible = false
                 binding.errorView.isVisible = false
                 binding.swipeRefresh.isVisible = true
@@ -100,6 +112,14 @@ class HomeFragment : Fragment() {
                 bindContent(state.ui)
             }
         }
+    }
+
+    /** 换天空背景 + 状态栏底色；主题没变就不重复设置，避免每次刷新都重绘背景 */
+    private fun applySkyTheme(theme: SkyTheme) {
+        if (appliedSky == theme) return
+        appliedSky = theme
+        binding.root.setBackgroundResource(theme.backgroundRes())
+        applySkySystemBars(theme.statusBarColorRes())
     }
 
     private fun bindContent(ui: WeatherContentUi) {
@@ -148,5 +168,6 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         // Fragment 的 View 销毁了，Binding 还持有它就会泄漏，必须置空
         _binding = null
+        appliedSky = null
     }
 }

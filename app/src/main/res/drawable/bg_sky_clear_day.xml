@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 晴天（白天）：顶部深一点的蓝 → 底部浅蓝，右上角加一团柔和的日光光晕 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/sky_clear_day_mid"
+                android:endColor="@color/sky_clear_day_bottom"
+                android:startColor="@color/sky_clear_day_top" />
+        </shape>
+    </item>
+    <item
+        android:width="260dp"
+        android:height="260dp"
+        android:gravity="top|end">
+        <shape android:shape="oval">
+            <gradient
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="130dp"
+                android:startColor="#33FFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

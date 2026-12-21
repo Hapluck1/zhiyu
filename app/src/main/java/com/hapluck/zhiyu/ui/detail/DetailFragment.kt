@@ -17,14 +17,19 @@ import com.hapluck.zhiyu.R
 import com.hapluck.zhiyu.databinding.FragmentDetailBinding
 import com.hapluck.zhiyu.ui.common.DailyAdapter
 import com.hapluck.zhiyu.ui.common.DetailUiState
+import com.hapluck.zhiyu.ui.common.SkyTheme
 import com.hapluck.zhiyu.ui.common.WeatherContentUi
+import com.hapluck.zhiyu.ui.common.applySkySystemBars
+import com.hapluck.zhiyu.ui.common.backgroundRes
+import com.hapluck.zhiyu.ui.common.statusBarColorRes
 import com.hapluck.zhiyu.work.NotificationHelper
 import com.hapluck.zhiyu.work.WorkScheduler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 /**
- * 详情页：24 小时逐条、7 天全部、日出日落，外加「后台提醒」的验证入口。
+ * 详情页：与首页同一套天空背景 + 玻璃卡片，展示 24 小时逐条、7 天全部、日出日落，
+ * 外加「后台提醒」的验证入口。
  */
 @AndroidEntryPoint
 class DetailFragment : Fragment() {
@@ -35,6 +40,8 @@ class DetailFragment : Fragment() {
     private val viewModel: DetailViewModel by viewModels()
     private val hourlyAdapter = DetailHourlyAdapter()
     private val dailyAdapter = DailyAdapter()
+
+    private var appliedSky: SkyTheme? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -47,6 +54,8 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        applySkySystemBars(R.color.sky_clear_day_top)
 
         binding.rvHourly.layoutManager = LinearLayoutManager(requireContext())
         binding.rvHourly.adapter = hourlyAdapter
@@ -86,11 +95,20 @@ class DetailFragment : Fragment() {
             }
 
             is DetailUiState.Content -> {
+                applySkyTheme(state.ui.skyTheme)
                 binding.progress.isVisible = false
                 binding.scrollContent.isVisible = true
                 bindContent(state.ui)
             }
         }
+    }
+
+    /** 换天空背景 + 状态栏底色；主题没变就不重复设置 */
+    private fun applySkyTheme(theme: SkyTheme) {
+        if (appliedSky == theme) return
+        appliedSky = theme
+        binding.root.setBackgroundResource(theme.backgroundRes())
+        applySkySystemBars(theme.statusBarColorRes())
     }
 
     private fun bindContent(ui: WeatherContentUi) {
@@ -118,5 +136,6 @@ class DetailFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+        appliedSky = null
     }
 }

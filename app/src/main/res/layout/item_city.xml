@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -20,7 +21,7 @@
         android:background="@drawable/bg_city_avatar"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:textColor="@color/brand_blue"
+        android:textColor="@color/sky_text_primary"
         android:textSize="16sp"
         android:textStyle="bold"
         tools:text="深" />
@@ -35,7 +36,7 @@
             android:id="@+id/tv_city_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/sky_text_primary"
             android:textSize="17sp"
             android:textStyle="bold"
             tools:text="深圳" />
@@ -45,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/sky_text_secondary"
             android:textSize="12sp"
             tools:text="广东" />
     </LinearLayout>
@@ -56,12 +57,12 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
         android:background="@drawable/bg_chip"
-        android:paddingStart="8dp"
+        android:paddingStart="9dp"
         android:paddingTop="3dp"
-        android:paddingEnd="8dp"
+        android:paddingEnd="9dp"
         android:paddingBottom="3dp"
         android:text="@string/cities_current_badge"
-        android:textColor="@color/brand_blue"
+        android:textColor="@color/sky_text_primary"
         android:textSize="11sp"
         android:textStyle="bold"
         android:visibility="gone" />
@@ -72,5 +73,6 @@
         android:layout_height="40dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/cd_back"
-        android:src="@drawable/ic_delete" />
+        android:src="@drawable/ic_delete"
+        app:tint="@color/sky_text_secondary" />
 </LinearLayout>

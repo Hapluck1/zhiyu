@@ -1,7 +1,9 @@
 package com.hapluck.zhiyu.ui.common
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -23,7 +25,22 @@ class DailyAdapter : ListAdapter<DailyUi, DailyAdapter.VH>(DIFF) {
             binding.tvEmoji.text = item.emoji
             binding.tvCondition.text = item.condition
             binding.tvProb.text = item.probLabel
-            binding.tvRange.text = item.rangeLabel
+            binding.tvMin.text = item.minLabel
+            binding.tvMax.text = item.maxLabel
+
+            // 温度区间条：三段都是 0dp 宽 + layout_weight，按 Ui 里算好的权重（和为 100）分配宽度
+            setWeight(binding.barStart, item.barStart)
+            setWeight(binding.barFill, item.barLen)
+            setWeight(binding.barEnd, item.barEnd)
+        }
+
+        private fun setWeight(view: View, weight: Int) {
+            val lp = view.layoutParams as LinearLayout.LayoutParams
+            val w = weight.toFloat()
+            if (lp.weight != w) {
+                lp.weight = w
+                view.layoutParams = lp
+            }
         }
     }
 

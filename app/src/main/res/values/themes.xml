@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 全 App 统一用浅色主题：天气类界面在浅色下对比度最好，也避免深色模式下渐变卡配色失控 -->
+    <!--
+      全 App 统一用「深色天空」主题：页面根布局是随天气变化的渐变背景，文字与卡片统一用白色 / 白色半透明，
+      所以状态栏、导航栏图标固定为浅色。城市管理 / 加载中都用晴天的蓝色渐变兜底。
+    -->
     <style name="Theme.Zhiyu" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/brand_blue</item>
         <item name="colorOnPrimary">@color/text_on_brand</item>
@@ -9,17 +12,18 @@
         <item name="colorSurface">@color/surface_card</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="android:colorBackground">@color/surface_bg</item>
-        <item name="android:statusBarColor">@color/surface_bg</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/surface_bg</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorBackground">@color/sky_clear_day_top</item>
+        <item name="android:windowBackground">@color/sky_clear_day_top</item>
+        <item name="android:statusBarColor">@color/sky_clear_day_top</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/nav_bar</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
-    <!-- 卡片内的小节标题，例如「未来 24 小时」「7 天预报」 -->
+    <!-- 卡片 / 分组的小节标题（天空背景上用白色），例如「未来 24 小时」「7 天预报」 -->
     <style name="TextAppearance.Zhiyu.SectionTitle" parent="TextAppearance.Material3.TitleSmall">
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">@color/sky_text_primary</item>
     </style>
 </resources>

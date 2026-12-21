@@ -2,18 +2,18 @@
 
 出门前告诉你：几点会下雨、会不会降温、该不该带伞。一个离线优先的 Android 天气与出行提醒 App（`com.hapluck.zhiyu`，v1.0.0）。
 
-| 首页 | 详情（底部） | 城市管理 | 后台提醒通知 |
+| 首页（深圳） | 详情（底部） | 城市管理 | 切换城市（广州） |
 | --- | --- | --- | --- |
-| ![首页](screenshots/home.png) | ![详情](screenshots/detail_bottom.png) | ![城市管理](screenshots/cities.png) | ![通知](screenshots/notification.png) |
+| ![首页](screenshots/home.png) | ![详情](screenshots/detail_bottom.png) | ![城市管理](screenshots/cities.png) | ![广州](screenshots/home_guangzhou.png) |
 
-> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`、`home_guangzhou.png`。
+> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`。
 > 配套文档：[`docs/阅读地图.md`](docs/阅读地图.md)（源码阅读路线与自测题）、[`docs/学习指南.md`](docs/学习指南.md)（五周学习计划）、[`docs/学习记录.md`](docs/学习记录.md)（每日记录模板）。
 
 ## 功能
 
-- **首页**：渐变大卡片展示当前城市实况（温度、天气、今日范围、日出日落）、体感 / 湿度 / 风速三列速览、未来 24 小时横向卡片（第一项「现在」高亮）、7 天预览（前 3 天）、出行建议（由 `TravelTips` 按降水 / 温差 / 风算出 2~3 条）；满足提醒规则时顶部出现横幅；支持下拉刷新。数据来自 [Open-Meteo](https://open-meteo.com/)（免费、无 API Key）。
-- **城市管理**：从 20 个内置城市里添加 / 删除 / 切换当前城市，至少保留一个；每行带首字圆形头像、当前城市带「当前」徽标；删除当前城市会自动切到列表里的第一个其他城市。
-- **详情**：淡蓝渐变概览卡 + 全部 7 天、24 小时逐条（「现在」高亮）、日出日落，以及两个验证入口——「立即检查降雨 / 降温提醒」（一次性 `RainCheckWorker`）与「发送测试通知」。
+- **首页**：整屏天空渐变背景（按「当前天气码 + 白天/夜间」切 7 种主题：晴昼 / 晴夜 / 阴昼 / 阴夜 / 雨 / 雪 / 雾，状态栏底色同步取渐变顶部色），内容全部放在白色半透明玻璃卡片上：大天气图标 + 大温度 + 今日范围 + 日出日落胶囊、体感 / 湿度 / 风速三张小卡、未来 24 小时横滑卡（第一项「现在」高亮）、7 天预览（前 3 天，每天带一条温度区间条）、出行建议（由 `TravelTips` 按降水 / 温差 / 风算出 2~3 条）；满足提醒规则时出现暖色提醒横幅；支持下拉刷新。数据来自 [Open-Meteo](https://open-meteo.com/)（免费、无 API Key）。
+- **城市管理**：固定晴夜渐变背景 + 玻璃卡片列表，从 20 个内置城市里添加 / 删除 / 切换当前城市，至少保留一个；每行带首字圆形头像、当前城市带「当前」徽标；删除当前城市会自动切到列表里的第一个其他城市。
+- **详情**：与首页同一套天空背景 + 概览玻璃卡；全部 7 天（每天一条温度区间条）、24 小时逐条（「现在」高亮 + 降水概率条）、日出日落，以及两个验证入口——「立即检查降雨 / 降温提醒」（一次性 `RainCheckWorker`）与「发送测试通知」。
 - **后台提醒**：`WorkManager` 每小时最多检查一次（需联网）：未来 12 小时内任意 1 小时降水概率 ≥ 60% → 降雨提醒；明天最高温比今天低 ≥ 5℃ → 降温提醒。命中则经通知渠道 `weather_alert` 发通知。
 - **离线缓存**：界面只读 Room 缓存；断网时仍能看上次的数据，并在首页顶部显示「离线缓存」小标；没有任何缓存且刷新失败时显示错误页 + 重试。
 
@@ -21,7 +21,7 @@
 
 | 层 | 选型 | 为什么选它 |
 | --- | --- | --- |
-| 语言 / UI | Kotlin + XML（View 体系）+ ViewBinding + Material 3 浅色主题 | 不用 Compose；ViewBinding 编译期生成类型安全的 Binding，拿控件不写 `findViewById` |
+| 语言 / UI | Kotlin + XML（View 体系）+ ViewBinding + Material 3 组件 + 自定义天空渐变 / 玻璃卡片 drawable | 不用 Compose；ViewBinding 编译期生成类型安全的 Binding，拿控件不写 `findViewById`；渐变、半透明卡片、温度条全用 XML shape / layer-list，不引图片资源 |
 | 页面 | 单 Activity（`MainActivity`）+ 3 个 Fragment，Navigation Component | 三个页面共用宿主，`nav_graph.xml` 声明跳转，返回栈交给 Navigation 管 |
 | 状态 | ViewModel + `StateFlow` + `sealed interface` UiState | 状态在 ViewModel 里 `combine` 算好，Fragment 只按状态渲染；配置变更不丢状态 |
 | 异步 | 协程 + Flow：`stateIn` / `combine` / `flatMapLatest` / `collectLatest` / `repeatOnLifecycle` | 多个数据源拼成一个状态流，收集跟随生命周期自动启停 |
@@ -70,12 +70,12 @@ flowchart LR
 
 **一条数据怎么流动**（以首页下拉刷新为例）：
 
-1. `HomeFragment` 的 `SwipeRefreshLayout` 回调 `viewModel.refresh()`（`HomeFragment.kt:59`）。
+1. `HomeFragment` 的 `SwipeRefreshLayout` 回调 `viewModel.refresh()`（`HomeFragment.kt:71`）。
 2. `HomeViewModel.refresh()` 等 `cityIdFlow` 发出当前城市 id，调用 `refreshFor(cityId)`：先置 `refreshing = true`、清空 `refreshError`（`HomeViewModel.kt:103`）。
 3. `WeatherRepositoryImpl.refresh(cityId)` 切到注入的 `ioDispatcher`：`cityDao.getById` 拿经纬度 → `api.getForecast(lat, lon)` 请求 Open-Meteo → `OpenMeteoResponse.toDomain(...)` 转成 `WeatherReport`（逐小时 168 条裁成从当前小时起的 24 条，7 天保留 7 条）→ `toEntities()` → `weatherDao.replaceReport(...)` 在 `@Transaction` 里删旧写新（`WeatherRepositoryImpl.kt:33`）。
 4. Room 的 `InvalidationTracker` 发现 `current_weather` / `hourly_weather` / `daily_weather` 变了，重新执行 `observeReport(cityId)` 查询，`Flow` 自动重新发射。
 5. `HomeViewModel` 里 `reportFlow`（`flatMapLatest`）→ `combine(cityIdFlow, citiesFlow, reportFlow, refreshing, refreshError)` 重算 → 新的 `HomeUiState.Content`；`refreshing` 由 `try/finally` 在刷新结束时复位为 `false`，`SwipeRefreshLayout` 的转圈随之停止。
-6. `uiState`（`stateIn(..., WhileSubscribed(5_000), Loading)`）发射给 `HomeFragment` 的 `repeatOnLifecycle(STARTED)` 收集器 → `render(state)` → `bindContent(ui)` 把已格式化好的字符串塞进控件、`submitList` 给两个 Adapter。
+6. `uiState`（`stateIn(..., WhileSubscribed(5_000), Loading)`）发射给 `HomeFragment` 的 `repeatOnLifecycle(STARTED)` 收集器 → `render(state)` → `applySkyTheme(ui.skyTheme)` 按天气换背景 / 状态栏底色 → `bindContent(ui)` 把已格式化好的字符串塞进控件、`submitList` 给两个 Adapter。
 
 关键点：**网络结果从不直接交给界面**，它只写进 Room；界面看到的永远是 Room 里的那份数据。
 
@@ -83,7 +83,7 @@ flowchart LR
 
 - **单一数据源**：`WeatherRepository.observeReport(cityId)` 只读 Room（`WeatherRepositoryImpl.kt:27`）；`refresh()` 只负责联网并写库（`WeatherRepositoryImpl.kt:33`），失败时返回 `Result.failure`，由 ViewModel 决定怎么提示。首页 `HomeViewModel` 和详情页 `DetailViewModel` 都只订阅同一份缓存。
 - **刷新成功的分支**：`replaceReport` 写完，Room 失效追踪触发 `observeReport` 重新发射，`combine` 得到 `report != null && error == null` → `Content(offline = false)`，首页「离线缓存」小标隐藏。
-- **刷新失败且有缓存**：`report != null` 且 `refreshError != null` → `Content(offline = true)`，首页 `tvOfflineChip` 显示「离线缓存」，缓存内容原样保留（`HomeViewModel.kt:72`、`HomeFragment.kt:111`）。
+- **刷新失败且有缓存**：`report != null` 且 `refreshError != null` → `Content(offline = true)`，首页 `tvOfflineChip` 显示「离线缓存」，缓存内容原样保留（`HomeViewModel.kt:75`、`HomeFragment.kt:132`）。
 - **刷新失败且无缓存**：`report == null` 且 `error != null` → `HomeUiState.Error(message)`，显示错误页与「重试」按钮；`message` 由 `ErrorMapper.toUserMessage()` 把 `UnknownHostException` / `SocketTimeoutException` / `HttpException` / `IOException` 翻成一句中文（`ErrorMapper.kt:13`）。
 - **其余情况**：`HomeUiState.Loading`（首次启动、等 DataStore 发出城市 id、或首刷尚未返回）。
 
@@ -127,7 +127,7 @@ D:/zhiyu
 │       │   │   │   ├── TravelTips.kt     # 出行建议：降水 / 温差 / 风 2~3 条（纯函数）
 │       │   │   │   └── model/Models.kt   # City / CurrentWeather / HourlyItem / DailyItem / WeatherReport
 │       │   │   ├── ui
-│       │   │   │   ├── common/           # UiModels.kt、WeatherUiMapper.kt、DailyAdapter.kt
+│       │   │   │   ├── common/           # UiModels.kt、WeatherUiMapper.kt、SkyTheme.kt（天空主题枚举与资源映射）、SystemBars.kt、DailyAdapter.kt
 │       │   │   │   ├── home/             # HomeViewModel.kt、HomeFragment.kt、HourlyAdapter.kt
 │       │   │   │   ├── cities/           # CitiesViewModel.kt、CitiesFragment.kt、CityAdapter.kt
 │       │   │   │   └── detail/           # DetailViewModel.kt、DetailFragment.kt、DetailHourlyAdapter.kt
@@ -139,10 +139,10 @@ D:/zhiyu
 │       │   └── res
 │       │       ├── layout/               # activity_main、fragment_home/cities/detail、item_hourly/hourly_row/daily/city
 │       │       ├── navigation/nav_graph.xml
-│       │       ├── drawable/             # 卡片 / 提醒 / chip 背景，返回 / 删除 / 通知 / 启动图标前景
-│       │       ├── values/               # colors、strings、themes（Theme.Zhiyu 浅色）
+│       │       ├── drawable/             # 7 张天空渐变（bg_sky_*）、玻璃卡片 / 胶囊 / 提醒、温度条与概率条，返回 / 删除 / 通知 / 启动图标前景
+│       │       ├── values/               # colors（天空色 + 玻璃色）、strings、themes（Theme.Zhiyu：深色天空 + 浅色系统栏图标）
 │       │       └── mipmap-anydpi-v26/    # 自适应启动图标
-│       ├── test/java/com/hapluck/zhiyu   # TestData + 6 个单测类（35 个用例）
+│       ├── test/java/com/hapluck/zhiyu   # TestData + 7 个单测类（42 个用例）
 │       └── androidTest/.../WeatherDaoTest.kt  # 内存 Room 仪器化测试（需设备）
 ├── docs/阅读地图.md                       # 源码阅读路线与 25 道自测题
 ├── screenshots/                          # 实机截图
@@ -158,7 +158,7 @@ D:/zhiyu
 ```bash
 # 在 D:/zhiyu 下（Windows cmd/PowerShell 用 gradlew.bat；Git Bash 用 ./gradlew）
 ./gradlew :app:assembleDebug                 # 产物：app/build/outputs/apk/debug/app-debug.apk
-./gradlew :app:testDebugUnitTest             # 35 个 JVM 单元测试，报告在 app/build/reports/tests/testDebugUnitTest/index.html
+./gradlew :app:testDebugUnitTest             # 42 个 JVM 单元测试，报告在 app/build/reports/tests/testDebugUnitTest/index.html
 ./gradlew :app:connectedDebugAndroidTest     # 仪器化测试 WeatherDaoTest，需要已连接设备/模拟器
 
 # 安装到蓝叠模拟器（Android 9 / API 28，adb 端口 5555）
@@ -180,7 +180,7 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 4. **Retrofit 2.11.0 + OkHttp 4.12.0**：okhttp 5.x 要求 `compileSdk 37`，而当前 `compileSdk 36` 是已验证的组合，因此留在 4.12.0。
 5. **不做定位、搜索、登录**：城市来自写死坐标的 `BuiltinCities`（20 个，默认深圳），没有定位权限、没有搜索接口、没有账号系统；范围可控，也免去了权限说明与后端。
 6. **提醒阈值写死在 `AlertEvaluator`、建议阈值写死在 `TravelTips`**：60% / 5℃ / 12 小时（发不发通知）和 30% / 60% / 8℃ / 25 km/h（首页给什么建议）都是纯函数里的常量，方便单测和面试时解释「为什么是 60%」；两者分开是因为一个宁缺毋滥、一个每天都要给；后续要可配置，再加设置页把它们挪进 DataStore 即可。
-7. **固定浅色主题**：`Theme.Zhiyu` 继承 `Theme.Material3.Light.NoActionBar`，配色只有一套（`colors.xml`）；不维护深色资源，减少一半验证成本。
+7. **单套深色天空主题**：`Theme.Zhiyu` 仍继承 `Theme.Material3.Light.NoActionBar`（对话框、系统控件保持浅色可用），但三个页面根布局都是随天气变化的深色渐变，文字和卡片统一用白色 / 白色半透明，所以不用再维护第二套深色资源；状态栏、导航栏图标固定浅色，状态栏底色在 Fragment 里跟着当前渐变顶部色设置（`SystemBars.kt`）。
 8. **DataStore 只存当前城市 id**：Preferences DataStore 就一个 key `current_city_id`，没存过时默认深圳；城市列表与天气缓存仍然归 Room，不混在一起。
 9. **`fallbackToDestructiveMigration(true)`**：数据库还是 `version = 1`，没有 Migration；这样以后改了表结构却忘了写迁移时是重建空库而不是崩溃，代价是本地缓存丢失（缓存本身可重新拉取）。
 10. **天气缓存每次整包替换**：`WeatherDao.replaceReport` 在 `@Transaction` 里先删旧逐时 / 旧 7 天再写当前 / 逐时 / 7 天，避免「当前天气是新的、逐时还是旧的」这种半截数据；`clearCity` 在删除城市时一并清缓存，不留孤儿行。
@@ -190,21 +190,23 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 | # | 追问 | 一句话答案 | 对应文件 |
 | --- | --- | --- | --- |
 | 1 | `stateIn(WhileSubscribed(5_000))` 为什么这么写？ | 没有订阅者（界面不可见）时停止上游 `combine` 以省资源；5 秒延迟是为了旋转屏幕等配置变更期间不重启上游、不重新走一遍 `Loading`，界面回来后立刻拿到上次状态。 | `ui/home/HomeViewModel.kt:84` |
-| 2 | `flatMapLatest` 切换城市时发生了什么？ | 取消上一个城市 `observeReport` 的收集和下游处理，转而订阅新城市的 Room 查询；旧城市迟到的发射会被丢弃。 | `ui/home/HomeViewModel.kt:56` |
-| 3 | 去掉 `repeatOnLifecycle(STARTED)` 会怎样？ | 只在 `lifecycleScope.launch` 里 `collect` 的话，Fragment 进入 STOPPED（被覆盖或退到后台）仍在收集并操作 UI；`repeatOnLifecycle` 在 STOPPED 时取消收集、回到 STARTED 再重新启动。 | `ui/home/HomeFragment.kt:70`、`ui/detail/DetailFragment.kt:74` |
+| 2 | `flatMapLatest` 切换城市时发生了什么？ | 取消上一个城市 `observeReport` 的收集和下游处理，转而订阅新城市的 Room 查询；旧城市迟到的发射会被丢弃。 | `ui/home/HomeViewModel.kt:58` |
+| 3 | 去掉 `repeatOnLifecycle(STARTED)` 会怎样？ | 只在 `lifecycleScope.launch` 里 `collect` 的话，Fragment 进入 STOPPED（被覆盖或退到后台）仍在收集并操作 UI；`repeatOnLifecycle` 在 STOPPED 时取消收集、回到 STARTED 再重新启动。 | `ui/home/HomeFragment.kt:83`、`ui/detail/DetailFragment.kt:84` |
 | 4 | 为什么 UI 只读数据库，而不是直接渲染网络结果？ | 单一数据源：刷新成功、离线缓存走的是同一条「Room 发射 → `combine` → 渲染」路径，不需要维护两份状态或手写缓存合并；缓存是唯一真相。 | `data/repository/WeatherRepository.kt:12`、`WeatherRepositoryImpl.kt:27` |
 | 5 | WorkManager 和 Service 有什么区别？Doze 下呢？ | WorkManager 把任务交给系统 JobScheduler，进程被杀或重启后任务仍持久化，支持联网约束、重试和周期调度，并会在 Doze 维护窗口执行；普通 Service 在后台限制/Doze 下容易被限制或杀掉，也没有重试与持久化。所以「每小时检查一次」用 `PeriodicWorkRequest`。 | `work/WorkScheduler.kt:24`、`work/RainCheckWorker.kt:21` |
-| 6 | 通知渠道与 `POST_NOTIFICATIONS` 怎么处理？ | Android 8.0+ 必须先建渠道（`weather_alert`，`IMPORTANCE_HIGH`），否则通知不显示；Android 13+ 还要运行时权限，`MainActivity` 首次启动用 `ActivityResultContracts.RequestPermission` 申请，拒绝只影响通知，不影响 App 内使用。 | `work/NotificationHelper.kt:29`、`MainActivity.kt:41` |
+| 6 | 通知渠道与 `POST_NOTIFICATIONS` 怎么处理？ | Android 8.0+ 必须先建渠道（`weather_alert`，`IMPORTANCE_HIGH`），否则通知不显示；Android 13+ 还要运行时权限，`MainActivity` 首次启动用 `ActivityResultContracts.RequestPermission` 申请，拒绝只影响通知，不影响 App 内使用。 | `work/NotificationHelper.kt:29`、`MainActivity.kt:24` |
 | 7 | `CancellationException` 为什么要重新抛出？ | 协程取消靠 `CancellationException` 传播，如果被 `catch (e: Exception)` 吞掉并包成 `Result.failure`，协程会继续执行、结构化并发被破坏；所以先单独 `catch` 并 `throw e`，再兜底其他异常。 | `data/repository/WeatherRepositoryImpl.kt:42` |
 | 8 | Hilt 的 `@Binds` 和 `@Provides` 各自适合什么？ | `@Binds` 用于「接口 → 实现类」的绑定（`RepositoryModule` 是 `abstract class`），不用写构造代码；`@Provides` 用于需要手动构建的对象：Room、DAO、OkHttp、Retrofit、`Dispatchers.IO`。 | `di/RepositoryModule.kt:21`、`di/NetworkModule.kt:20`、`di/DatabaseModule.kt:19`、`di/CoroutineModule.kt:19` |
-| 9 | ViewBinding 为什么 `onDestroyView` 要置空？ | Fragment 实例比它的 View 活得久；`_binding` 一直持有已销毁的 View 会导致内存泄漏，所以用可空 `_binding`，在 `onDestroyView` 置 `null`，`binding` 属性只在视图存在期间用。 | `ui/home/HomeFragment.kt:122`、`ui/detail/DetailFragment.kt:117`、`ui/cities/CitiesFragment.kt:89` |
+| 9 | ViewBinding 为什么 `onDestroyView` 要置空？ | Fragment 实例比它的 View 活得久；`_binding` 一直持有已销毁的 View 会导致内存泄漏，所以用可空 `_binding`，在 `onDestroyView` 置 `null`，`binding` 属性只在视图存在期间用。 | `ui/home/HomeFragment.kt:167`、`ui/detail/DetailFragment.kt:136`、`ui/cities/CitiesFragment.kt:93` |
+| 10 | 7 天列表的温度区间条怎么算的？ | 纯函数在 `WeatherUiMapper.buildDailyUi()`：取整周最低 ~ 最高温当总跨度，把每天的 `[minC, maxC]` 映射成 0..100 的三段权重（前空 / 当天区间 / 后空，保证最短可见 14），Adapter 只把三段权重塞给 `LinearLayout` 的 `layout_weight`；`WeatherUiMapperTest` 用「整周 5~20℃、两天 5~10 与 10~20」验证三段各自的值与和为 100。 | `ui/common/WeatherUiMapper.kt:69`、`ui/common/DailyAdapter.kt:22` |
+| 11 | 切换城市时为什么 `selectCity` 要用 `withContext(NonCancellable)`？ | 点选城市后页面立刻 `popBackStack()`，`CitiesFragment` 的 `viewModelScope` 随之被取消；DataStore 的写入是挂起函数，若被打断就会出现「点了城市、回到首页还是旧城市」。用 `NonCancellable` 包住写入，保证落盘后再结束。 | `ui/cities/CitiesViewModel.kt:48` |
 
 ## 已知限制 / 后续可做
 
 - **提醒只在刷新时触发**：周期任务 1 小时一次，系统实际执行时刻受 Doze / 电量优化影响，不保证整点；同一城市连续多个小时都满足条件会重复提醒（固定通知 id `1001` 让通知栏只覆盖显示最新一条，但每次仍会提示）。
 - **没有定位、搜索、登录**：城市只能从内置 20 个里选；换城市不会自动定位到附近城市。
 - **只展示预报，不给结论**：没有逐分钟降水、没有「几点雨停」、没有空气质量 / 穿衣指数；24 小时与 7 天数据完全依赖接口返回。
-- **没有深色模式、没有多语言**：主题固定浅色；`Formatters`（今天/明天/周几）、`AlertEvaluator`（提醒文案）、`WeatherCode` 里的中文都直接写在 Kotlin 常量里，只有界面文案进了 `strings.xml`。
+- **没有独立深浅色切换、没有多语言**：页面统一深色天空主题，「阴昼 / 雨 / 雪 / 雾」几套背景的对比度没有逐张按 WCAG 校验；`Formatters`（今天/明天/周几）、`AlertEvaluator`（提醒文案）、`WeatherCode` 里的中文都直接写在 Kotlin 常量里，只有界面文案进了 `strings.xml`。
 - **时区细节**：`updatedLabel` 用设备时区格式化「本地写入时刻」，接口请求 `timezone=auto` 返回城市当地时间，跨时区查看时两者口径不同。
 - **没有设置页**：刷新频率、提醒阈值、通知开关都不可配；DataStore 只有一个 key。
 - **release 构建未优化**：`isMinifyEnabled = false`，没有 R8 混淆 / 资源压缩，也没有正式签名配置。
@@ -213,7 +215,7 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## 测试说明
 
-`src/test` 下 6 个测试类共 **35 个单元测试**，全部在 JVM 上运行，不依赖设备与真实网络：
+`src/test` 下 7 个测试类共 **42 个单元测试**，全部在 JVM 上运行，不依赖设备与真实网络：
 
 | 测试类 | 用例数 | 测什么 | 关键手段 |
 | --- | --- | --- | --- |
@@ -223,6 +225,7 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 | `data/remote/dto/OpenMeteoMapperTest` | 4 | 完整 JSON 映射（当前/逐时/7 天、裁掉早于当前小时的数据）；缺 `current` 返回 null；48 条逐时裁成从当前小时起的 24 条；缺 `hourly` / `daily` 得到空列表 | Gson 解析裁剪过的真实接口样本 |
 | `data/repository/WeatherRepositoryImplTest` | 4 | `refresh` 成功写库且请求带上深圳经纬度；HTTP 500 返回失败且旧缓存不变；未知城市不发请求直接失败；`observeReport` 先发 null、刷新后发报告 | `MockWebServer` + `FakeCityDao` / `FakeWeatherDao` + `UnconfinedTestDispatcher` |
 | `ui/home/HomeViewModelTest` | 4 | 首刷成功显示 `Content`（深圳、15°、晴、24 小时、7 天）；无缓存失败显示 `Error` 与中文文案；有缓存再失败保留内容并标 `offline`；切换当前城市后内容变为北京并再次刷新 | 假仓库 + `Dispatchers.setMain` + Turbine `test {}` |
+| `ui/common/WeatherUiMapperTest` | 7 | 晴天白天 / 晴天夜间 / 阴天按昼夜 / 雨雪雾主题映射；日出日落缺失默认白天；第一条逐时是「现在」且带上降水概率权重；温度区间条三段权重与为 100、按整周跨度定位 | 纯 Kotlin 调 `toContentUi`，`TestData` 拼最小报告 |
 
 **仪器化测试**：`src/androidTest/.../WeatherDaoTest.kt`，用 `Room.inMemoryDatabaseBuilder` 在设备/模拟器上跑 3 个用例——`replaceReport` 整包覆盖不残留旧行、`observeReport` 先发 null 并在写入后发射、`clearCity` 清掉三张表。运行：
 
@@ -230,4 +233,4 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:connectedDebugAndroidTest      # 需已连接设备（如 adb connect 127.0.0.1:5555）
 ```
 
-**已验证结果**：`./gradlew :app:assembleDebug` 成功；35 个单元测试全部通过；APK 安装到蓝叠 Android 9（API 28，`adb 127.0.0.1:5555`）实机跑通——首页（渐变头部 + 三列速览 + 「现在」高亮 + 出行建议）、深圳 / 广州切换、24 小时卡片、7 天预览、详情页、城市管理与添加弹窗、测试通知（渠道 `weather_alert`）均正常，截图见 `screenshots/`。
+**已验证结果**：`./gradlew :app:assembleDebug` 成功；42 个单元测试全部通过；APK 安装到蓝叠 Android 9（API 28，`adb 127.0.0.1:5555`）实机跑通——首页（整屏天空渐变 + 大温度 + 玻璃卡片 + 温度区间条 + 出行建议）、深圳 / 广州 / 西安切换、24 小时卡片、7 天预览、详情页（逐时降水概率条 + 日出日落）、城市管理与添加弹窗、测试通知（`dumpsys notification` 确认渠道 `weather_alert`、固定 id `1001`）均正常，截图见 `screenshots/`。
