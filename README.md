@@ -154,7 +154,7 @@ D:/zhiyu
 
 ## 如何运行
 
-**环境**：Android Studio 打开 `D:/zhiyu`（或任意目录），JDK 17，Android SDK Platform 36（`compileSdk = 36`）。项目用 Gradle Wrapper 9.3.1 + AGP 9.1.1（内置 Kotlin，没有单独的 Kotlin 插件）；`local.properties` 指向本机 SDK。仓库优先走阿里云镜像，其次 Google / Maven Central。
+**环境**：Android Studio 打开 `D:/zhiyu`（或任意目录），JDK 17，Android SDK Platform 36（`compileSdk = 36`）。项目用 Gradle Wrapper 9.3.1 + AGP 9.1.1（内置 Kotlin，没有单独的 Kotlin 插件）；`local.properties` 指向本机 SDK。本地构建仓库优先走阿里云镜像，其次 Google / Maven Central；GitHub Actions 上（环境变量 `CI=true`）跳过镜像、直接用官方仓库。
 
 ```bash
 # 在 D:/zhiyu 下（Windows cmd/PowerShell 用 gradlew.bat；Git Bash 用 ./gradlew）
