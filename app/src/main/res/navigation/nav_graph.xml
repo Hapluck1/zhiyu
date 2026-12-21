@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.hapluck.zhiyu.ui.home.HomeFragment"
+        android:label="首页">
+        <action
+            android:id="@+id/action_home_to_cities"
+            app:destination="@id/citiesFragment" />
+        <action
+            android:id="@+id/action_home_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/citiesFragment"
+        android:name="com.hapluck.zhiyu.ui.cities.CitiesFragment"
+        android:label="城市管理" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.hapluck.zhiyu.ui.detail.DetailFragment"
+        android:label="天气详情" />
+</navigation>

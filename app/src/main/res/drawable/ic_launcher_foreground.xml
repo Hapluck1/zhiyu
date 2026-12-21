@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 一滴雨：外轮廓 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 C54,26 36,53 36,66 A18,18 0 0 0 72,66 C72,53 54,26 54,26 Z" />
+    <!-- 水滴上的高光 -->
+    <path
+        android:fillColor="#BFE0FF"
+        android:pathData="M46,66 A8,8 0 0 1 52,58 A7,7 0 0 0 46,66 Z" />
+</vector>

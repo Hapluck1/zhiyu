@@ -1,0 +1,40 @@
+package com.hapluck.zhiyu.ui.detail
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.hapluck.zhiyu.databinding.ItemHourlyRowBinding
+import com.hapluck.zhiyu.ui.common.HourlyUi
+
+/** 详情页的逐小时行（每行一条，展示 24 条） */
+class DetailHourlyAdapter : ListAdapter<HourlyUi, DetailHourlyAdapter.VH>(DIFF) {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val binding = ItemHourlyRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
+    }
+
+    override fun onBindViewHolder(holder: VH, position: Int) = holder.bind(getItem(position))
+
+    class VH(private val binding: ItemHourlyRowBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(item: HourlyUi) {
+            binding.tvHour.text = item.timeLabel
+            binding.tvEmoji.text = item.emoji
+            binding.tvCondition.text = item.condition
+            binding.tvProb.text = item.probLabel
+            binding.tvTemp.text = item.tempLabel
+        }
+    }
+
+    companion object {
+        val DIFF = object : DiffUtil.ItemCallback<HourlyUi>() {
+            override fun areItemsTheSame(oldItem: HourlyUi, newItem: HourlyUi): Boolean =
+                oldItem.timeLabel == newItem.timeLabel
+
+            override fun areContentsTheSame(oldItem: HourlyUi, newItem: HourlyUi): Boolean =
+                oldItem == newItem
+        }
+    }
+}

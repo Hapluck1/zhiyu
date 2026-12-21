@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_blue">#3A6FD8</color>
+    <color name="brand_blue_dark">#2B56B0</color>
+    <color name="brand_cyan">#45B8E8</color>
+    <color name="brand_gradient_start">#3A6FD8</color>
+    <color name="brand_gradient_end">#45B8E8</color>
+    <color name="surface_bg">#F4F6FB</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#1B2430</color>
+    <color name="text_secondary">#6B7785</color>
+    <color name="text_tertiary">#9AA6B2</color>
+    <color name="text_on_brand">#FFFFFF</color>
+    <color name="text_on_brand_secondary">#DCE9FF</color>
+    <color name="alert_bg">#FFF4E5</color>
+    <color name="alert_stroke">#FFD08A</color>
+    <color name="alert_text">#B45309</color>
+    <color name="chip_bg">#E8EEF8</color>
+    <color name="chip_text">#4A5D75</color>
+    <color name="divider">#E6EAF0</color>
+    <color name="danger">#D94848</color>
+    <color name="prob_bar_bg">#E3EAF5</color>
+    <color name="prob_bar_fill">#3A6FD8</color>
+    <color name="prob_bar_high">#E8833A</color>
+    <color name="ic_launcher_background">#3A6FD8</color>
+</resources>

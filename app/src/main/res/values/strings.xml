@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">知雨</string>
+
+    <!-- 通用 -->
+    <string name="common_cancel">取消</string>
+    <string name="data_source">来源 Open-Meteo</string>
+    <string name="home_footer">数据来源 Open-Meteo · 仅作学习演示</string>
+    <string name="cd_back">返回</string>
+
+    <!-- 首页 -->
+    <string name="home_manage_cities">城市管理 ›</string>
+    <string name="home_offline_chip">离线缓存</string>
+    <string name="home_section_hourly">未来 24 小时</string>
+    <string name="home_section_daily">7 天预报</string>
+    <string name="home_see_detail">查看详情 ›</string>
+    <string name="home_loading">正在获取天气…</string>
+    <string name="home_error_title">天气加载失败</string>
+    <string name="home_retry">重试</string>
+    <string name="home_alert_title">知雨提醒</string>
+
+    <!-- 城市管理 -->
+    <string name="cities_title">城市管理</string>
+    <string name="cities_hint">点按城市切换为当前城市，点右侧图标删除；切换后首页会自动刷新。</string>
+    <string name="cities_add">＋ 添加城市</string>
+    <string name="cities_add_dialog_title">添加城市</string>
+    <string name="cities_all_added">20 个内置城市都已添加</string>
+    <string name="cities_current_badge">当前</string>
+
+    <!-- 详情 -->
+    <string name="detail_title_format">%1$s · 详情</string>
+    <string name="detail_section_hourly">未来 24 小时</string>
+    <string name="detail_section_daily">7 天预报</string>
+    <string name="detail_section_sun">日出日落</string>
+    <string name="detail_sunrise">日出</string>
+    <string name="detail_sunset">日落</string>
+    <string name="detail_section_tasks">提醒与后台任务</string>
+    <string name="detail_task_hint">后台任务由 WorkManager 每小时最多执行一次，并且需要联网。点下面的按钮会立即入队一次检查：如果满足「未来 12 小时降雨概率 ≥ 60%」或「明天最高温比今天低 ≥ 5℃」，就会收到通知。</string>
+    <string name="detail_btn_check_now">立即检查降雨 / 降温提醒</string>
+    <string name="detail_btn_test_notification">发送测试通知</string>
+    <string name="detail_check_submitted">已提交一次后台检查：达到提醒条件就会发通知</string>
+    <string name="detail_test_notification_sent">测试通知已发送，请下拉通知栏查看</string>
+    <string name="detail_notification_blocked">通知权限没开，请到系统设置里允许「知雨」发送通知</string>
+    <string name="notification_permission_denied">未授予通知权限：App 能正常用，但收不到后台提醒</string>
+</resources>
