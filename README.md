@@ -2,12 +2,12 @@
 
 出门前告诉你：几点会下雨、会不会降温、该不该带伞。一个离线优先的 Android 天气与出行提醒 App（`com.hapluck.zhiyu`，v1.1.0）。
 
-| 首页（深圳） | 详情（底部） | 城市管理 | 切换城市（广州） |
-| --- | --- | --- | --- |
+| 首页（深圳）                      | 详情（底部）                               | 城市管理                            | 切换城市（广州）                              |
+| --------------------------- | ------------------------------------ | ------------------------------- | ------------------------------------- |
 | ![首页](screenshots/home.png) | ![详情](screenshots/detail_bottom.png) | ![城市管理](screenshots/cities.png) | ![广州](screenshots/home_guangzhou.png) |
 
-> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`。
-> 配套文档：[`docs/阅读地图.md`](docs/阅读地图.md)（源码阅读路线与自测题）、[`docs/学习指南.md`](docs/学习指南.md)（五周学习计划）、[`docs/学习记录.md`](docs/学习记录.md)（每日记录模板）。
+> 截图来自蓝叠模拟器 Android 9（API 28）实机运行；另外 `screenshots/` 里还有 `detail_top.png`、`cities_add_dialog.png`。  
+> 配套文档：[`docs/术语表.md`](docs/术语表.md)（看不懂的英文类名 / 控件名 / 那段调用链先查这里）、[`docs/阅读地图.md`](docs/阅读地图.md)（源码阅读路线与自测题）、[`docs/学习指南.md`](docs/学习指南.md)（五周学习计划）、[`docs/学习记录.md`](docs/学习记录.md)（每日记录模板）。
 
 ## 功能
 
@@ -19,17 +19,17 @@
 
 ## 技术栈
 
-| 层 | 选型 | 为什么选它 |
-| --- | --- | --- |
-| 语言 / UI | Kotlin + XML（View 体系）+ ViewBinding + Material 3 组件 + 自定义天空渐变 / 玻璃卡片 drawable | 不用 Compose；ViewBinding 编译期生成类型安全的 Binding，拿控件不写 `findViewById`；渐变、半透明卡片、温度条全用 XML shape / layer-list，不引图片资源 |
-| 页面 | 单 Activity（`MainActivity`）+ 3 个 Fragment，Navigation Component | 三个页面共用宿主，`nav_graph.xml` 声明跳转，返回栈交给 Navigation 管 |
-| 状态 | ViewModel + `StateFlow` + `sealed interface` UiState | 状态在 ViewModel 里 `combine` 算好，Fragment 只按状态渲染；配置变更不丢状态 |
-| 异步 | 协程 + Flow：`stateIn` / `combine` / `flatMapLatest` / `collectLatest` / `repeatOnLifecycle` | 多个数据源拼成一个状态流，收集跟随生命周期自动启停 |
-| 依赖注入 | Hilt 2.61（KSP） | 编译期校验；网络、数据库、仓库统一挂在 `SingletonComponent`；Worker 用 `@EntryPoint` 取依赖 |
-| 网络 | Retrofit 2.11.0 + OkHttp 4.12.0 + Gson | 声明式接口；Open-Meteo 免费无 key；Gson 随 Retrofit 自带，不额外引入编译器插件 |
-| 本地存储 | Room 2.8.5（KSP）+ DataStore Preferences 1.3.0 | 城市与天气缓存有多表关系、事务和观察需求，用 Room；只有一个「当前城市 id」用 DataStore |
-| 后台 | WorkManager 2.12.0（`CoroutineWorker`） | 系统持久化调度，支持联网约束、重试、唯一周期任务，设备重启/进程被杀后仍有效 |
-| 测试 | JUnit4 + kotlinx-coroutines-test + Turbine + MockWebServer + Room 内存库 | Flow 逐状态断言、仓库拦 HTTP、DAO 在真机内存库验证 |
+| 层       | 选型                                                                                                                                               | 为什么选它                                                                                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 语言 / UI | Kotlin + XML（View 体系）+ ViewBinding + Material 3 组件 + 自定义天空渐变 / 玻璃卡片 drawable                                                                     | 不用 Compose；ViewBinding 编译期生成类型安全的 Binding，拿控件不写 `findViewById`；渐变、半透明卡片、温度条全用 XML shape / layer-list，不引图片资源                                                       |
+| 页面      | 单 Activity（`MainActivity`）+ 3 个 Fragment，Navigation Component                                                                                    | 三个页面共用宿主，`nav_graph.xml` 声明跳转，返回栈交给 Navigation 管                                                                                                                  |
+| 状态      | ViewModel + `StateFlow` + `sealed interface` UiState                                                                                             | 状态在 ViewModel 里 `combine` 算好，Fragment 只按状态渲染；配置变更不丢状态                                                                                                             |
+| 异步      | 协程 + Flow：`stateIn` / `combine` / `flatMapLatest` / `collectLatest` / `repeatOnLifecycle`                                                        | 多个数据源拼成一个状态流，收集跟随生命周期自动启停                                                                                                                                         |
+| 依赖注入    | Hilt 2.61（KSP）                                                                                                                                   | 编译期校验；网络、数据库、仓库统一挂在 `SingletonComponent`；Worker 用 `@EntryPoint` 取依赖                                                                                               |
+| 网络      | Retrofit 2.11.0 + OkHttp 4.12.0 + Gson                                                                                                           | 声明式接口；Open-Meteo 免费无 key；Gson 随 Retrofit 自带，不额外引入编译器插件                                                                                                            |
+| 本地存储    | Room 2.8.5（KSP）+ DataStore Preferences 1.3.0                                                                                                     | 城市与天气缓存有多表关系、事务和观察需求，用 Room；只有一个「当前城市 id」用 DataStore                                                                                                              |
+| 后台      | WorkManager 2.12.0（`CoroutineWorker`）                                                                                                            | 系统持久化调度，支持联网约束、重试、唯一周期任务，设备重启/进程被杀后仍有效                                                                                                                            |
+| 测试      | JUnit4 + kotlinx-coroutines-test + Turbine + MockWebServer + Room 内存库                                                                            | Flow 逐状态断言、仓库拦 HTTP、DAO 在真机内存库验证                                                                                                                                  |
 | 构建 / 发布 | AGP 9.1.1（内置 Kotlin）+ Gradle 9.3.1 + KSP 2.3.16 + JDK 17，minSdk 26 / compileSdk 36 / targetSdk 36；release 开启 R8 压缩 + 混淆 + 资源裁剪；GitHub Actions CI | 版本集中在 `gradle/libs.versions.toml`；minSdk 26 可直接用 `java.time`；R8 规则见 `app/proguard-rules.pro`（release 暂用 debug 签名，方便本地安装验证）；CI 配置在 `.github/workflows/android.yml` |
 
 ## 架构
@@ -152,6 +152,7 @@ D:/zhiyu
 └── gradlew / gradlew.bat
 ```
 
+
 ## 如何运行
 
 **环境**：Android Studio 打开 `D:/zhiyu`（或任意目录），JDK 17，Android SDK Platform 36（`compileSdk = 36`）。项目用 Gradle Wrapper 9.3.1 + AGP 9.1.1（内置 Kotlin，没有单独的 Kotlin 插件）；`local.properties` 指向本机 SDK。本地构建仓库优先走阿里云镜像，其次 Google / Maven Central；GitHub Actions 上（环境变量 `CI=true`）跳过镜像、直接用官方仓库。
@@ -192,20 +193,20 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## 面试可讲的追问链
 
-| # | 追问 | 一句话答案 | 对应文件 |
-| --- | --- | --- | --- |
-| 1 | `stateIn(WhileSubscribed(5_000))` 为什么这么写？ | 没有订阅者（界面不可见）时停止上游 `combine` 以省资源；5 秒延迟是为了旋转屏幕等配置变更期间不重启上游、不重新走一遍 `Loading`，界面回来后立刻拿到上次状态。 | `ui/home/HomeViewModel.kt:84` |
-| 2 | `flatMapLatest` 切换城市时发生了什么？ | 取消上一个城市 `observeReport` 的收集和下游处理，转而订阅新城市的 Room 查询；旧城市迟到的发射会被丢弃。 | `ui/home/HomeViewModel.kt:58` |
-| 3 | 去掉 `repeatOnLifecycle(STARTED)` 会怎样？ | 只在 `lifecycleScope.launch` 里 `collect` 的话，Fragment 进入 STOPPED（被覆盖或退到后台）仍在收集并操作 UI；`repeatOnLifecycle` 在 STOPPED 时取消收集、回到 STARTED 再重新启动。 | `ui/home/HomeFragment.kt:85`、`ui/detail/DetailFragment.kt:85` |
-| 4 | 为什么 UI 只读数据库，而不是直接渲染网络结果？ | 单一数据源：刷新成功、离线缓存走的是同一条「Room 发射 → `combine` → 渲染」路径，不需要维护两份状态或手写缓存合并；缓存是唯一真相。 | `data/repository/WeatherRepository.kt:12`、`WeatherRepositoryImpl.kt:27` |
-| 5 | WorkManager 和 Service 有什么区别？Doze 下呢？ | WorkManager 把任务交给系统 JobScheduler，进程被杀或重启后任务仍持久化，支持联网约束、重试和周期调度，并会在 Doze 维护窗口执行；普通 Service 在后台限制/Doze 下容易被限制或杀掉，也没有重试与持久化。所以「每小时检查一次」用 `PeriodicWorkRequest`。 | `work/WorkScheduler.kt:24`、`work/RainCheckWorker.kt:21` |
-| 6 | 通知渠道与 `POST_NOTIFICATIONS` 怎么处理？ | Android 8.0+ 必须先建渠道（`weather_alert`，`IMPORTANCE_HIGH`），否则通知不显示；Android 13+ 还要运行时权限，`MainActivity` 首次启动用 `ActivityResultContracts.RequestPermission` 申请，拒绝只影响通知，不影响 App 内使用。 | `work/NotificationHelper.kt:29`、`MainActivity.kt:27` |
-| 7 | `CancellationException` 为什么要重新抛出？ | 协程取消靠 `CancellationException` 传播，如果被 `catch (e: Exception)` 吞掉并包成 `Result.failure`，协程会继续执行、结构化并发被破坏；所以先单独 `catch` 并 `throw e`，再兜底其他异常。 | `data/repository/WeatherRepositoryImpl.kt:42` |
-| 8 | Hilt 的 `@Binds` 和 `@Provides` 各自适合什么？ | `@Binds` 用于「接口 → 实现类」的绑定（`RepositoryModule` 是 `abstract class`），不用写构造代码；`@Provides` 用于需要手动构建的对象：Room、DAO、OkHttp、Retrofit、`Dispatchers.IO`。 | `di/RepositoryModule.kt:21`、`di/NetworkModule.kt:20`、`di/DatabaseModule.kt:19`、`di/CoroutineModule.kt:19` |
-| 9 | ViewBinding 为什么 `onDestroyView` 要置空？ | Fragment 实例比它的 View 活得久；`_binding` 一直持有已销毁的 View 会导致内存泄漏，所以用可空 `_binding`，在 `onDestroyView` 置 `null`，`binding` 属性只在视图存在期间用。 | `ui/home/HomeFragment.kt:168`、`ui/detail/DetailFragment.kt:136`、`ui/cities/CitiesFragment.kt:95` |
-| 10 | 7 天列表的温度区间条怎么算的？ | 纯函数在 `WeatherUiMapper.buildDailyUi()`：取整周最低 ~ 最高温当总跨度，把每天的 `[minC, maxC]` 映射成 0..100 的三段权重（前空 / 当天区间 / 后空，保证最短可见 14），Adapter 只把三段权重塞给 `LinearLayout` 的 `layout_weight`；`WeatherUiMapperTest` 用「整周 5~20℃、两天 5~10 与 10~20」验证三段各自的值与和为 100。 | `ui/common/WeatherUiMapper.kt:69`、`ui/common/DailyAdapter.kt:22` |
-| 11 | 切换城市时为什么 `selectCity` 要用 `withContext(NonCancellable)`？ | 点选城市后页面立刻 `popBackStack()`，`CitiesFragment` 的 `viewModelScope` 随之被取消；DataStore 的写入是挂起函数，若被打断就会出现「点了城市、回到首页还是旧城市」。用 `NonCancellable` 包住写入，保证落盘后再结束。 | `ui/cities/CitiesViewModel.kt:48` |
-| 12 | Android 15 强制边到边是怎么适配的？ | `MainActivity` 调 `enableEdgeToEdge(...)` 并把状态栏 / 导航栏都设成 `SystemBarStyle.dark(Color.TRANSPARENT)`：系统栏透明、图标浅色；根布局背景仍铺满整屏，内容由 `View.fitSystemBars()` 用 `ViewCompat.setOnApplyWindowInsetsListener` 读取 `systemBars() or displayCutout()` 的 inset 加进 padding。低版本和 API 35+ 走同一套逻辑。 | `MainActivity.kt:38`、`ui/common/SystemBars.kt:34` |
+| #  | 追问                                                      | 一句话答案                                                                                                                                                                                                                                                                        | 对应文件                                                                                                      |
+| -- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 1  | `stateIn(WhileSubscribed(5_000))` 为什么这么写？               | 没有订阅者（界面不可见）时停止上游 `combine` 以省资源；5 秒延迟是为了旋转屏幕等配置变更期间不重启上游、不重新走一遍 `Loading`，界面回来后立刻拿到上次状态。                                                                                                                                                                                    | `ui/home/HomeViewModel.kt:84`                                                                             |
+| 2  | `flatMapLatest` 切换城市时发生了什么？                             | 取消上一个城市 `observeReport` 的收集和下游处理，转而订阅新城市的 Room 查询；旧城市迟到的发射会被丢弃。                                                                                                                                                                                                              | `ui/home/HomeViewModel.kt:58`                                                                             |
+| 3  | 去掉 `repeatOnLifecycle(STARTED)` 会怎样？                    | 只在 `lifecycleScope.launch` 里 `collect` 的话，Fragment 进入 STOPPED（被覆盖或退到后台）仍在收集并操作 UI；`repeatOnLifecycle` 在 STOPPED 时取消收集、回到 STARTED 再重新启动。                                                                                                                                      | `ui/home/HomeFragment.kt:85`、`ui/detail/DetailFragment.kt:85`                                             |
+| 4  | 为什么 UI 只读数据库，而不是直接渲染网络结果？                               | 单一数据源：刷新成功、离线缓存走的是同一条「Room 发射 → `combine` → 渲染」路径，不需要维护两份状态或手写缓存合并；缓存是唯一真相。                                                                                                                                                                                                  | `data/repository/WeatherRepository.kt:12`、`WeatherRepositoryImpl.kt:27`                                   |
+| 5  | WorkManager 和 Service 有什么区别？Doze 下呢？                    | WorkManager 把任务交给系统 JobScheduler，进程被杀或重启后任务仍持久化，支持联网约束、重试和周期调度，并会在 Doze 维护窗口执行；普通 Service 在后台限制/Doze 下容易被限制或杀掉，也没有重试与持久化。所以「每小时检查一次」用 `PeriodicWorkRequest`。                                                                                                                 | `work/WorkScheduler.kt:24`、`work/RainCheckWorker.kt:21`                                                   |
+| 6  | 通知渠道与 `POST_NOTIFICATIONS` 怎么处理？                        | Android 8.0+ 必须先建渠道（`weather_alert`，`IMPORTANCE_HIGH`），否则通知不显示；Android 13+ 还要运行时权限，`MainActivity` 首次启动用 `ActivityResultContracts.RequestPermission` 申请，拒绝只影响通知，不影响 App 内使用。                                                                                                  | `work/NotificationHelper.kt:29`、`MainActivity.kt:27`                                                      |
+| 7  | `CancellationException` 为什么要重新抛出？                       | 协程取消靠 `CancellationException` 传播，如果被 `catch (e: Exception)` 吞掉并包成 `Result.failure`，协程会继续执行、结构化并发被破坏；所以先单独 `catch` 并 `throw e`，再兜底其他异常。                                                                                                                                       | `data/repository/WeatherRepositoryImpl.kt:42`                                                             |
+| 8  | Hilt 的 `@Binds` 和 `@Provides` 各自适合什么？                   | `@Binds` 用于「接口 → 实现类」的绑定（`RepositoryModule` 是 `abstract class`），不用写构造代码；`@Provides` 用于需要手动构建的对象：Room、DAO、OkHttp、Retrofit、`Dispatchers.IO`。                                                                                                                                   | `di/RepositoryModule.kt:21`、`di/NetworkModule.kt:20`、`di/DatabaseModule.kt:19`、`di/CoroutineModule.kt:19` |
+| 9  | ViewBinding 为什么 `onDestroyView` 要置空？                    | Fragment 实例比它的 View 活得久；`_binding` 一直持有已销毁的 View 会导致内存泄漏，所以用可空 `_binding`，在 `onDestroyView` 置 `null`，`binding` 属性只在视图存在期间用。                                                                                                                                                  | `ui/home/HomeFragment.kt:168`、`ui/detail/DetailFragment.kt:136`、`ui/cities/CitiesFragment.kt:95`          |
+| 10 | 7 天列表的温度区间条怎么算的？                                        | 纯函数在 `WeatherUiMapper.buildDailyUi()`：取整周最低 ~ 最高温当总跨度，把每天的 `[minC, maxC]` 映射成 0..100 的三段权重（前空 / 当天区间 / 后空，保证最短可见 14），Adapter 只把三段权重塞给 `LinearLayout` 的 `layout_weight`；`WeatherUiMapperTest` 用「整周 5~~20℃、两天 5~~10 与 10~20」验证三段各自的值与和为 100。                                   | `ui/common/WeatherUiMapper.kt:69`、`ui/common/DailyAdapter.kt:22`                                          |
+| 11 | 切换城市时为什么 `selectCity` 要用 `withContext(NonCancellable)`？ | 点选城市后页面立刻 `popBackStack()`，`CitiesFragment` 的 `viewModelScope` 随之被取消；DataStore 的写入是挂起函数，若被打断就会出现「点了城市、回到首页还是旧城市」。用 `NonCancellable` 包住写入，保证落盘后再结束。                                                                                                                           | `ui/cities/CitiesViewModel.kt:48`                                                                         |
+| 12 | Android 15 强制边到边是怎么适配的？                                 | `MainActivity` 调 `enableEdgeToEdge(...)` 并把状态栏 / 导航栏都设成 `SystemBarStyle.dark(Color.TRANSPARENT)`：系统栏透明、图标浅色；根布局背景仍铺满整屏，内容由 `View.fitSystemBars()` 用 `ViewCompat.setOnApplyWindowInsetsListener` 读取 `systemBars() or displayCutout()` 的 inset 加进 padding。低版本和 API 35+ 走同一套逻辑。 | `MainActivity.kt:38`、`ui/common/SystemBars.kt:34`                                                         |
 
 ## 已知限制 / 后续可做
 
@@ -219,19 +220,20 @@ adb -s 127.0.0.1:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 - **删除城市不可撤销**：`removeCity` 会同时删掉该城市天气缓存。
 - **后续可做**：设置页（阈值 / 刷新间隔）、深色模式、定位与城市搜索、提醒按天去重、`hilt-work` 统一 Worker 注入、桌面小组件、数据库 Migration 与导出 schema、Baseline Profile。
 
+
 ## 测试说明
 
 `src/test` 下 7 个测试类共 **43 个单元测试**，全部在 JVM 上运行，不依赖设备与真实网络：
 
-| 测试类 | 用例数 | 测什么 | 关键手段 |
-| --- | --- | --- | --- |
-| `util/FormattersTest` | 6 | `temp` 四舍五入、`hourShort`、`clock`、`updatedAt` 指定时区、`dayLabel`（今天/明天/周几）、`humidity` / `wind` / `feelsLike` 文案 | 纯字符串断言，固定日期与 `ZoneId` |
-| `domain/AlertEvaluatorTest` | 9 | 无提醒；12 小时内命中 60%；当前时段命中；第 13 小时不算；59% 不触发；明天低 5℃ 触发；只低 4.9℃ 不触发；降雨 + 降温同时触发；只有 1 天数据不触发降温 | `TestData` 构造 `WeatherReport`，纯函数直接调 |
-| `domain/TravelTipsTest` | 8 | 无雨 + 温差 5℃ 给两条；60% 带伞；59% 建议带伞；第 13 小时不计入；温差 8℃ 添衣；温差 <5℃ 平稳；风速 25 km/h 才出第三条（24.9 不出）；逐时与 7 天为空不崩 | 阈值两侧各测一次 + 空数据兜底 |
-| `data/remote/dto/OpenMeteoMapperTest` | 5 | 完整 JSON 映射（当前/逐时/7 天、裁掉早于当前小时的数据）；缺 `current` 返回 null；48 条逐时裁成从当前小时起的 24 条；`current.time` 为 15 分钟粒度（17:15）时第一条仍取 17:00 而不是 18:00；缺 `hourly` / `daily` 得到空列表 | Gson 解析裁剪过的真实接口样本 |
-| `data/repository/WeatherRepositoryImplTest` | 4 | `refresh` 成功写库且请求带上深圳经纬度；HTTP 500 返回失败且旧缓存不变；未知城市不发请求直接失败；`observeReport` 先发 null、刷新后发报告 | `MockWebServer` + `FakeCityDao` / `FakeWeatherDao` + `UnconfinedTestDispatcher` |
-| `ui/home/HomeViewModelTest` | 4 | 首刷成功显示 `Content`（深圳、15°、晴、24 小时、7 天）；无缓存失败显示 `Error` 与中文文案；有缓存再失败保留内容并标 `offline`；切换当前城市后内容变为北京并再次刷新 | 假仓库 + `Dispatchers.setMain` + Turbine `test {}` |
-| `ui/common/WeatherUiMapperTest` | 7 | 晴天白天 / 晴天夜间 / 阴天按昼夜 / 雨雪雾主题映射；日出日落缺失默认白天；第一条逐时是「现在」且带上降水概率权重；温度区间条三段权重与为 100、按整周跨度定位 | 纯 Kotlin 调 `toContentUi`，`TestData` 拼最小报告 |
+| 测试类                                         | 用例数 | 测什么                                                                                                                                                         | 关键手段                                                                            |
+| ------------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `util/FormattersTest`                       | 6   | `temp` 四舍五入、`hourShort`、`clock`、`updatedAt` 指定时区、`dayLabel`（今天/明天/周几）、`humidity` / `wind` / `feelsLike` 文案                                                  | 纯字符串断言，固定日期与 `ZoneId`                                                           |
+| `domain/AlertEvaluatorTest`                 | 9   | 无提醒；12 小时内命中 60%；当前时段命中；第 13 小时不算；59% 不触发；明天低 5℃ 触发；只低 4.9℃ 不触发；降雨 + 降温同时触发；只有 1 天数据不触发降温                                                                   | `TestData` 构造 `WeatherReport`，纯函数直接调                                            |
+| `domain/TravelTipsTest`                     | 8   | 无雨 + 温差 5℃ 给两条；60% 带伞；59% 建议带伞；第 13 小时不计入；温差 8℃ 添衣；温差 <5℃ 平稳；风速 25 km/h 才出第三条（24.9 不出）；逐时与 7 天为空不崩                                                          | 阈值两侧各测一次 + 空数据兜底                                                                |
+| `data/remote/dto/OpenMeteoMapperTest`       | 5   | 完整 JSON 映射（当前/逐时/7 天、裁掉早于当前小时的数据）；缺 `current` 返回 null；48 条逐时裁成从当前小时起的 24 条；`current.time` 为 15 分钟粒度（17:15）时第一条仍取 17:00 而不是 18:00；缺 `hourly` / `daily` 得到空列表 | Gson 解析裁剪过的真实接口样本                                                               |
+| `data/repository/WeatherRepositoryImplTest` | 4   | `refresh` 成功写库且请求带上深圳经纬度；HTTP 500 返回失败且旧缓存不变；未知城市不发请求直接失败；`observeReport` 先发 null、刷新后发报告                                                                    | `MockWebServer` + `FakeCityDao` / `FakeWeatherDao` + `UnconfinedTestDispatcher` |
+| `ui/home/HomeViewModelTest`                 | 4   | 首刷成功显示 `Content`（深圳、15°、晴、24 小时、7 天）；无缓存失败显示 `Error` 与中文文案；有缓存再失败保留内容并标 `offline`；切换当前城市后内容变为北京并再次刷新                                                        | 假仓库 + `Dispatchers.setMain` + Turbine `test {}`                                 |
+| `ui/common/WeatherUiMapperTest`             | 7   | 晴天白天 / 晴天夜间 / 阴天按昼夜 / 雨雪雾主题映射；日出日落缺失默认白天；第一条逐时是「现在」且带上降水概率权重；温度区间条三段权重与为 100、按整周跨度定位                                                                        | 纯 Kotlin 调 `toContentUi`，`TestData` 拼最小报告                                       |
 
 **仪器化测试**：`src/androidTest/.../WeatherDaoTest.kt`，用 `Room.inMemoryDatabaseBuilder` 在设备/模拟器上跑 3 个用例——`replaceReport` 整包覆盖不残留旧行、`observeReport` 先发 null 并在写入后发射、`clearCity` 清掉三张表。运行：
 
